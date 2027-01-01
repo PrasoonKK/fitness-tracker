@@ -58,8 +58,8 @@ export function Profile() {
     <>
       <h1 className="title">Profile</h1>
       <div className="card row" style={{ gap: 14 }}>
-        <div aria-hidden="true" style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--field)' }} />
-        <div><div>Guest</div><div className="small mut">{drive.on ? 'Synced with your Google Drive' : 'Saved on this phone only'}</div></div>
+        <div aria-hidden="true" style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--field)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>{drive.name.charAt(0).toUpperCase()}</div>
+        <div><div>{drive.name || 'Guest'}</div><div className="small mut">{drive.on ? 'Synced with your Google Drive' : 'Saved on this phone only'}</div></div>
       </div>
       <h2 className="section">Body and goals</h2>
       {row('Body weight', (weight ?? '—') + ' kg', () => show('weight'))}

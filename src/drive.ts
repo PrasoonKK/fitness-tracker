@@ -10,20 +10,21 @@ const CLIENT_ID = '995312762639-indjg1b8su4a498m8h09j2n2obaanj32.apps.googleuser
 const HELPER = 'https://fitness-sync.prasoonkk-fitness.workers.dev/';
 const STATE = 'fitness.signin';
 const SESSION = 'fitness.google';
+const NAME = 'fitness.google.name';
 const FILE = 'data.json';
 
-export type Status = { on: boolean; expired: boolean; text: string };
+export type Status = { on: boolean; expired: boolean; text: string; name: string };
 
 type Session = { token: string; expires: number; refresh?: string };
 const session = (): Session | null => {
   try { return JSON.parse(localStorage.getItem(SESSION) ?? 'null'); } catch { return null; }
 };
 
-let status: Status = { on: false, expired: false, text: '' };
+let status: Status = { on: false, expired: false, text: '', name: '' };
 const listeners = new Set<() => void>();
 function show(text: string) {
   const s = session();
-  status = { on: !!s, expired: !!s && !s.refresh && s.expires <= Date.now(), text };
+  status = { on: !!s, expired: !!s && !s.refresh && s.expires <= Date.now(), text, name: (s && localStorage.getItem(NAME)) || '' };
   listeners.forEach((f) => f());
 }
 const subscribe = (f: () => void) => (listeners.add(f), () => void listeners.delete(f));
@@ -41,6 +42,7 @@ export function signIn() {
 /** Stops syncing on this device. What is on the phone and in Drive stays. */
 export function signOut() {
   localStorage.removeItem(SESSION);
+  localStorage.removeItem(NAME);
   show('');
 }
 
@@ -73,7 +75,17 @@ async function call(token: string, path: string, init: RequestInit = {}) {
   return res;
 }
 
+/** The Google account's name, for Profile. Drive gives it with the access we already have. */
+async function learnName(token: string) {
+  if (localStorage.getItem(NAME)) return;
+  try {
+    const name = (await (await call(token, 'drive/v3/about?fields=user(displayName)')).json()).user?.displayName;
+    if (name && session()) localStorage.setItem(NAME, name);
+  } catch { /* the name is only decoration */ }
+}
+
 async function round(token: string) {
+  await learnName(token);
   const query = new URLSearchParams({ spaces: 'appDataFolder', q: `name='${FILE}'`, orderBy: 'createdTime', fields: 'files(id)' });
   let id: string | undefined = (await (await call(token, 'drive/v3/files?' + query)).json()).files[0]?.id;
   const text = id ? await (await call(token, `drive/v3/files/${id}?alt=media`)).text() : '';
@@ -130,6 +142,7 @@ export async function sync(): Promise<void> {
 async function finishSignIn(code: string) {
   show('Signing in…');
   try {
+    localStorage.removeItem(NAME); // may be a different account
     keep(await ask({ code }));
     await sync();
   } catch (e) {
