@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { Data, Exercise, Muscle } from './types';
 import { parseBackup } from './backup';
 import { LIBRARY } from './library';
+import { track } from './merge';
 
 const KEY = 'fitness.v1';
 
@@ -59,10 +60,27 @@ const listeners = new Set<() => void>();
 const subscribe = (f: () => void) => (listeners.add(f), () => void listeners.delete(f));
 const get = () => (data ??= load());
 
-export function update(change: (d: Data) => Data): void {
-  data = change(get());
+function put(next: Data) {
+  data = next;
   try { save(data); failed = false; } catch { failed = true; }
   listeners.forEach((f) => f());
+}
+
+const editors = new Set<() => void>();
+/** Runs after each change made on this device. */
+export const onEdit = (f: () => void) => void editors.add(f);
+export const current = () => get();
+
+export function update(change: (d: Data) => Data): void {
+  const prev = get();
+  put(track(prev, change(prev)));
+  editors.forEach((f) => f());
+}
+
+/** Takes in synced data as it is, without counting it as an edit made here. */
+export function adopt(change: (d: Data) => Data): void {
+  const next = change(get());
+  if (JSON.stringify(next) !== JSON.stringify(get())) put(next);
 }
 
 export const useData = () => [useSyncExternalStore(subscribe, get), update] as const;

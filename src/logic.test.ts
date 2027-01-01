@@ -1,4 +1,5 @@
 import { readReturn } from './drive';
+import { merge, track } from './merge';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { empty, load, save, today, unreadable, withLibrary } from './store';
 import { exportJson, parseBackup } from './backup';
@@ -85,8 +86,32 @@ test('backup round trip; foreign or broken files are refused', () => {
 
 test('a Google sign-in reply is only accepted for our own request', () => {
   expect(readReturn('', 'a')).toBeNull();
-  expect(readReturn('#access_token=t&state=a', 'a')).toEqual({ token: 't' });
+  expect(readReturn('#access_token=t&state=a', 'a')).toEqual({ token: 't', seconds: 3600 });
   expect(readReturn('#access_token=t&state=b', 'a')).toHaveProperty('problem');
   expect(readReturn('#access_token=t&state=a', null)).toHaveProperty('problem');
   expect(readReturn('#error=access_denied&state=a', 'a')).toEqual({ problem: 'Google said: access_denied' });
+});
+
+test('two devices combine without losing or reviving anything', () => {
+  const start = { ...empty(), entries: [entry(food(100, 1), 1)] };
+  const phone = track(start, { ...start, workouts: [workout('2027-01-01', [[50, 10, true]])] }, 1000);
+  const laptop = track(start, { ...start, entries: [] }, 2000);
+  for (const both of [merge(phone, laptop), merge(laptop, phone)]) {
+    expect(both.entries).toEqual([]);
+    expect(both.workouts).toHaveLength(1);
+  }
+});
+
+test('undoing a delete beats the delete that already synced', () => {
+  const start = { ...empty(), entries: [entry(food(100, 1), 1)] };
+  const gone = track(start, { ...start, entries: [] }, 1000);
+  const back = track(gone, { ...gone, entries: start.entries }, 2000);
+  expect(merge(back, gone).entries).toHaveLength(1);
+});
+
+test('a fresh device takes your goals instead of replacing them with defaults', () => {
+  const mine = track(empty(), { ...empty(), settings: { ...empty().settings, kcal: 3000 } }, 1000);
+  expect(merge(empty(), mine).settings.kcal).toBe(3000);
+  expect(merge(mine, empty()).settings.kcal).toBe(3000);
+  expect(parseBackup(exportJson(mine))).toEqual(mine);
 });

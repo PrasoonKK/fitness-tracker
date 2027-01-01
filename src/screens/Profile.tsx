@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { signIn, signInResult } from '../drive';
+import { useRef, useState } from 'react';
+import { signIn, signOut, sync, useSyncStatus } from '../drive';
 import { empty, today, useData, withLibrary } from '../store';
 import { exportJson, parseBackup } from '../backup';
 import { clock, grams, num, shiftSplit } from '../stats';
@@ -21,8 +21,7 @@ export function Profile() {
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [drive, setDrive] = useState(signInResult ? 'Checking Google Drive…' : '');
-  useEffect(() => { signInResult?.then(setDrive); }, []);
+  const drive = useSyncStatus();
   const [incoming, setIncoming] = useState<Data | null>(null);
   const base = useRef<{ key: MacroKey; split: Settings['split'] } | null>(null);
   const file = useRef<HTMLInputElement>(null);
@@ -60,7 +59,7 @@ export function Profile() {
       <h1 className="title">Profile</h1>
       <div className="card row" style={{ gap: 14 }}>
         <div aria-hidden="true" style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--field)' }} />
-        <div><div>Guest</div><div className="small mut">Saved on this phone only</div></div>
+        <div><div>Guest</div><div className="small mut">{drive.on ? 'Synced with your Google Drive' : 'Saved on this phone only'}</div></div>
       </div>
       <h2 className="section">Body and goals</h2>
       {row('Body weight', (weight ?? '—') + ' kg', () => show('weight'))}
@@ -76,9 +75,19 @@ export function Profile() {
       <input ref={file} type="file" accept="application/json,.json" aria-label="Backup file" hidden onChange={(e) => read(e.target.files?.[0])} />
       <button className="tile danger" onClick={() => show('delete')}>Delete all data</button>
       <div role="status" className="note">{notice}</div>
-      <h2 className="section">Google sync (testing)</h2>
-      <button className="tile" onClick={signIn}>Test Google sign-in</button>
-      <div role="status" className="note">{drive}</div>
+      <h2 className="section">Sync</h2>
+      {drive.on ? (
+        <>
+          <button className="tile" onClick={drive.expired ? signIn : () => void sync()}>{drive.expired ? 'Sign in again to sync' : 'Sync now'}</button>
+          <button className="tile" onClick={signOut}>Turn off sync</button>
+        </>
+      ) : (
+        <>
+          <button className="tile" onClick={signIn}>Sign in with Google to sync</button>
+          <div className="note">Keeps a copy in your own Google Drive, in a folder only this app can open. We never receive it.</div>
+        </>
+      )}
+      <div role="status" className="note">{drive.text}</div>
 
       {view === 'weight' && <WeightPopup onClose={close} />}
       {view === 'kcal' && (
@@ -123,7 +132,7 @@ export function Profile() {
       {view === 'import' && incoming && (
         <Popup label="Replace your data?" onClose={close}>
           <h2>Replace your data?</h2>
-          <div className="note">This backup has {incoming.workouts.length} workouts and {incoming.entries.length} food entries. It replaces everything on this phone.</div>
+          <div className="note">This backup has {incoming.workouts.length} workouts and {incoming.entries.length} food entries. It replaces everything on this phone{drive.on ? ', in your Drive and on your other synced devices' : ''}.</div>
           <button onClick={() => download(data)}>Export what is here first</button>
           <button className="danger-fill" onClick={() => { update(() => withLibrary(incoming)); close(); setNotice('Backup imported.'); }}>Replace</button>
           <button onClick={close}>Cancel</button>
@@ -132,7 +141,7 @@ export function Profile() {
       {view === 'delete' && (
         <Popup label="Delete all data?" onClose={close}>
           <h2>Delete all data?</h2>
-          <div className="note">This removes every workout, food, exercise and weight entry. It cannot be undone.</div>
+          <div className="note">This removes every workout, food, exercise and weight entry{drive.on ? ', including the copy in your Drive and on your other synced devices' : ''}. It cannot be undone.</div>
           <button onClick={() => download(data)}>Export a backup first</button>
           <button className="danger-fill" onClick={() => {
             update((d) => ({ ...empty(), settings: { ...empty().settings, colour: d.settings.colour, mode: d.settings.mode } }));

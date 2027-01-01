@@ -14,4 +14,6 @@ export type Workout = { id: string; name: string; date: string; startedAt: numbe
 export type Weight = { id: string; date: string; kg: number; updatedAt: number };
 export type Settings = { kcal: number; split: Record<MacroKey, number>; rest: number; colour: 'green' | 'amber'; mode: 'dark' | 'bright' };
 
-export type Data = { foods: Food[]; entries: Entry[]; exercises: Exercise[]; routines: Routine[]; workouts: Workout[]; weights: Weight[]; settings: Settings };
+export type Data = { foods: Food[]; entries: Entry[]; exercises: Exercise[]; routines: Routine[]; workouts: Workout[]; weights: Weight[]; settings: Settings;
+  /** For syncing: when each removed record was deleted, and when the settings last changed. */
+  deleted?: Record<string, number>; settingsAt?: number };
