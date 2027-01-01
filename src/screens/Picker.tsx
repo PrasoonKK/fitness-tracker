@@ -7,7 +7,8 @@ export function ExercisePicker({ skip = [], onAdd, onClose }: { skip?: string[];
   const [data] = useData();
   const [query, setQuery] = useState('');
   const [picks, setPicks] = useState<string[]>([]);
-  const choices = data.exercises.filter((e) => !e.deleted && !skip.includes(e.id) && e.name.toLowerCase().includes(query.toLowerCase()));
+  const choices = data.exercises.filter((e) => !e.deleted && !skip.includes(e.id) && e.name.toLowerCase().includes(query.toLowerCase()))
+    .sort((a, b) => a.name.localeCompare(b.name));
   return (
     <Sheet title="Add exercise" onClose={onClose}
       sub={<input aria-label="Search exercises" placeholder="Search exercises" value={query} onChange={(e) => setQuery(e.target.value)} />}

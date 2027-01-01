@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { empty, load, save, today, unreadable } from './store';
+import { empty, load, save, today, unreadable, withLibrary } from './store';
 import { exportJson, parseBackup } from './backup';
 import { addDays, dayTotals, macroText, monday, records, shiftSplit, volume, weeklyVolume } from './stats';
 import type { Entry, Food, Workout } from './types';
@@ -31,6 +31,18 @@ test('unreadable saved data is kept aside, not lost', () => {
   expect(load()).toEqual(empty());
   expect(box.get('fitness.v1.bad')).toBe('broken');
   expect(unreadable).toBe(true);
+});
+
+test('built-in exercises reach old data without undoing your changes', () => {
+  const all = empty().exercises;
+  expect(new Set(all.map((e) => e.id)).size).toBe(all.length);
+  expect(new Set(all.map((e) => e.name.toLowerCase())).size).toBe(all.length);
+  const mine = { id: 'mine', name: 'plank', muscle: 'Core' as const, updatedAt: 1 };
+  const gone = { ...all[0], deleted: true };
+  const merged = withLibrary({ ...empty(), exercises: [gone, mine] }).exercises;
+  expect(merged.slice(0, 2)).toEqual([gone, mine]);
+  expect(merged).toHaveLength(all.length);
+  expect(merged.filter((e) => e.name.toLowerCase() === 'plank')).toEqual([mine]);
 });
 
 test('dates are local', () => {

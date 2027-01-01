@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Data, Exercise, Muscle } from './types';
 import { parseBackup } from './backup';
+import { LIBRARY } from './library';
 
 const KEY = 'fitness.v1';
 
@@ -16,7 +17,15 @@ const STARTERS: [string, Muscle][] = [
   ['Hammer Curl (Dumbbell)', 'Arms'], ['Triceps Pushdown', 'Arms'], ['Triceps Extension (Cable)', 'Arms'],
 ];
 // Fixed ids, so backups from two phones agree on the starter exercises.
-const starters = (): Exercise[] => STARTERS.map(([name, muscle], i) => ({ id: 'ex' + i, name, muscle, updatedAt: 0 }));
+const starters = (): Exercise[] => [...STARTERS.map(([name, muscle], i): [string, string, Muscle] => ['ex' + i, name, muscle]), ...LIBRARY]
+  .map(([id, name, muscle]) => ({ id, name, muscle, updatedAt: 0 }));
+
+/** Adds built-in exercises that saved data does not have yet. Edited, deleted and same-named ones are left alone. */
+export function withLibrary(data: Data): Data {
+  const ids = new Set(data.exercises.map((e) => e.id)), names = new Set(data.exercises.map((e) => e.name.toLowerCase()));
+  const missing = starters().filter((e) => !ids.has(e.id) && !names.has(e.name.toLowerCase()));
+  return missing.length ? { ...data, exercises: [...data.exercises, ...missing] } : data;
+}
 
 export const empty = (): Data => ({
   foods: [], entries: [], exercises: starters(), routines: [], workouts: [], weights: [],
@@ -30,7 +39,7 @@ export function load(): Data {
   let text: string | null = null;
   try {
     text = localStorage.getItem(KEY);
-    return text ? parseBackup(text) : empty();
+    return text ? withLibrary(parseBackup(text)) : empty();
   } catch {
     if (text) {
       unreadable = true;

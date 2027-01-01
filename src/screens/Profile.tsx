@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { empty, today, useData } from '../store';
+import { empty, today, useData, withLibrary } from '../store';
 import { exportJson, parseBackup } from '../backup';
 import { clock, grams, num, shiftSplit } from '../stats';
 import type { Data, MacroKey, Settings } from '../types';
@@ -119,7 +119,7 @@ export function Profile() {
           <h2>Replace your data?</h2>
           <div className="note">This backup has {incoming.workouts.length} workouts and {incoming.entries.length} food entries. It replaces everything on this phone.</div>
           <button onClick={() => download(data)}>Export what is here first</button>
-          <button className="danger-fill" onClick={() => { update(() => incoming); close(); setNotice('Backup imported.'); }}>Replace</button>
+          <button className="danger-fill" onClick={() => { update(() => withLibrary(incoming)); close(); setNotice('Backup imported.'); }}>Replace</button>
           <button onClick={close}>Cancel</button>
         </Popup>
       )}

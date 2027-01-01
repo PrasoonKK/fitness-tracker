@@ -100,7 +100,8 @@ function ExerciseList() {
   const nav = useNav();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Muscle | 'All'>('All');
-  const list = data.exercises.filter((e) => !e.deleted && (filter === 'All' || e.muscle === filter) && e.name.toLowerCase().includes(query.toLowerCase()));
+  const list = data.exercises.filter((e) => !e.deleted && (filter === 'All' || e.muscle === filter) && e.name.toLowerCase().includes(query.toLowerCase()))
+    .sort((a, b) => a.name.localeCompare(b.name));
   return (
     <>
       <input aria-label="Search exercises" placeholder="Search exercises" value={query} onChange={(e) => setQuery(e.target.value)} />
