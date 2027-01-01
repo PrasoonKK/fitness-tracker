@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit exercise</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Doto:wght@700&display=swap"><style>body{margin:0}
+a{color:#122018}
+button[data-trained="yes"]{background:#1f5a3d;color:#f4faf0;border:0}
+button[data-trained="no"]{background:rgba(255,255,255,.66);color:#43554a;border:1px solid rgba(18,48,32,.14)}
+button[data-trained][aria-pressed="true"]{outline:2px solid #122018;outline-offset:2px}
+h1,h2{font-weight:500;letter-spacing:-.025em}
+button,input{font-family:inherit}
+*{scrollbar-width:none}
+[style*="background:#1f5a3d"],[style*="background: rgb(31, 90, 61)"]{color:#f4faf0!important}
+[style*="background:#c62828"],[style*="background: rgb(198, 40, 40)"]{color:#fff!important}
+input::placeholder{color:#43554a}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1f5a3d;outline-offset:2px}
+button,a{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+button:active{transform:scale(0.97)}
+@media (prefers-reduced-motion:reduce){button,a{transition:none}button:active{transform:none}}</style></helmet>
+<div style="width:390px;height:844px;overflow:hidden;background:radial-gradient(360px circle at 5% 0%,rgba(185,214,164,.85),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(158,199,180,.7),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(211,223,174,.8),transparent 70%),#e7ede6;color:#122018;font-family:'Geist',sans-serif;color-scheme:light;display:flex;flex-direction:column">
+<sc-if value="{{ isPage }}" hint-placeholder-val="{{ false }}">
+<div style="flex:none;padding:18px 18px 10px;display:flex;flex-direction:column;gap:12px">
+  <h1 style="margin:0;font-size:28px;font-weight:400">Analytics</h1>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:{{ t.color }}">{{ t.label }}</button></sc-for></div>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:0 18px 18px;display:flex;flex-direction:column;gap:10px">
+  <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ first }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(255,255,255,.66);border-radius:28px;padding:24px 16px;display:flex;flex-direction:column;gap:12px;flex:none;text-align:center"><div style="font-size:18px;font-weight:600">Nothing to chart yet</div><div style="color:#43554a;line-height:1.5">Your graphs start with your first workout.</div><a href="WorkoutsBr.dc.html" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#1f5a3d;display:flex;align-items:center;justify-content:center;text-decoration:none">Start a workout</a></div></sc-if>
+    <sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;flex:none"><sc-for list="{{ ranges }}" as="x" hint-placeholder-count="3"><button onClick="{{ x.pick }}" aria-pressed="{{ x.on }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:{{ x.color }};padding:0 14px">{{ x.label }}</button></sc-for></div>
+    <div style="background:rgba(255,255,255,.66);border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:12px;flex:none"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-weight:600">Training volume</span><span style="font-size:13px;color:#43554a">{{ volumeNow }}</span></div><div style="position:relative;height:96px;border-bottom:1px solid rgba(18,48,32,.14)"><div style="position:absolute;left:0;right:0;top:0px;border-top:1px solid rgba(18,48,32,.14)"></div><div style="position:absolute;left:0;right:0;top:48px;border-top:1px solid rgba(18,48,32,.14)"></div><div style="position:absolute;inset:0;display:flex;align-items:flex-end;gap:4px"><sc-for list="{{ volume }}" as="b" hint-placeholder-count="6"><button aria-label="{{ b.label }}" onClick="{{ b.pick }}" style="flex:1;height:100%;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center"><span style="display:block;width:100%;max-width:32px;height:{{ b.h }};background:#1f5a3d;opacity:{{ b.fade }};border-radius:6px 6px 0 0;transition:height 300ms cubic-bezier(0.23,1,0.32,1),opacity 160ms ease"></span></button></sc-for></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#43554a"><span>{{ since }}</span><span>this week</span></div></div>
+    <div style="background:rgba(255,255,255,.66);border-radius:28px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:none"><div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">Sets per muscle</span><span style="color:#43554a;font-size:13px">{{ rangeName }}</span></div>
+      <sc-for list="{{ perMuscle }}" as="m" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="width:72px">{{ m.name }}</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(18,48,32,.08)"><div style="width:{{ m.width }};height:8px;border-radius:4px;background:#1f5a3d"></div></div><span style="width:34px;text-align:right;color:#43554a">{{ m.sets }}</span></div>
+      </sc-for>
+    </div>
+    <div style="background:rgba(255,255,255,.66);border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:12px;flex:none"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-weight:600">Body weight</span><span style="font-size:13px;color:#43554a">{{ weightNow }}</span></div><svg viewBox="0 0 320 100" width="100%" style="display:block;overflow:visible" role="img" aria-label="{{ weightLine.label }}">
+<path d="M0 10H320M0 50H320M0 90H320" style="stroke:rgba(128,128,128,.22);stroke-width:1;fill:none"></path>
+<path d="{{ weightLine.area }}" style="fill:#1f5a3d;opacity:.14"></path>
+<path d="{{ weightLine.d }}" style="fill:none;stroke:#1f5a3d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path>
+<sc-for list="{{ weightLine.dots }}" as="p" hint-placeholder-count="4"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ p.r }}" style="fill:#1f5a3d;stroke:#e7ede6;stroke-width:2"></circle><circle cx="{{ p.x }}" cy="{{ p.y }}" r="16" onClick="{{ p.pick }}" style="fill:transparent;cursor:pointer"></circle></sc-for>
+</svg><div style="display:flex;justify-content:space-between;font-size:12px;color:#43554a"><span>{{ since }}</span><span>now</span></div></div>
+    <div style="background:rgba(255,255,255,.66);border-radius:28px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:none"><div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">Calories and protein</span><span style="color:#43554a;font-size:13px">daily average</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Calories</span><span style="color:#43554a">1,980 / {{ goal }}</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Protein</span><span style="color:#43554a">104 / {{ proteinGoal }} g</span></div>
+    </div>
+    <div style="background:rgba(255,255,255,.66);border-radius:28px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:none"><div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">Personal records</span><span style="color:#43554a;font-size:13px"></span></div>
+      <div style="display:flex;justify-content:space-between"><span>Bench Press</span><span style="color:#43554a">60 kg · 28 Dec</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Squat</span><span style="color:#43554a">80 kg · 28 Dec</span></div>
+    </div>
+</sc-if>
+  </sc-if>
+  <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+    <input aria-label="Search exercises" placeholder="Search exercises" value="{{ query }}" onChange="{{ search }}" style="font:inherit;font-size:16px;color:#122018;background:rgba(18,48,32,.08);border:0;border-radius:14px;min-height:44px;width:100%;box-sizing:border-box;padding:0 12px;flex:none">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;flex:none"><sc-for list="{{ filters }}" as="x" hint-placeholder-count="3"><button onClick="{{ x.pick }}" aria-pressed="{{ x.on }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:{{ x.color }};padding:0 14px">{{ x.label }}</button></sc-for></div>
+    <button onClick="{{ toNew }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:rgba(18,48,32,.08);flex:none">+ New exercise</button>
+    <sc-for list="{{ exercises }}" as="e" hint-placeholder-count="6">
+      <button onClick="{{ e.open }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:rgba(255,255,255,.66);min-height:56px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 14px;text-align:left"><span>{{ e.name }}</span><span style="color:#43554a;font-size:14px">{{ e.muscle }} ›</span></button>
+    </sc-for>
+</sc-if>
+</div>
+<nav aria-label="Pages" style="flex:none;box-sizing:border-box;height:72px;margin:8px 24px 16px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:36px;background:rgba(14,34,25,.92);border:1px solid rgba(255,255,255,.16)"><a href="MainBr.dc.html" aria-label="Home" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a><a href="WorkoutsBr.dc.html" aria-label="Workouts" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></a><a href="CalDayBr.dc.html" aria-label="Calories" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 3 3 4 2-2 2-6 1-9z"/></svg></a><a href="AnaOverviewBr.dc.html" aria-label="Analytics" aria-current="page" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f5f4f0;color:#14121c;box-shadow:0 0 0 2px #0e2219,0 0 0 4px #a9cf8c"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></a><a href="ProMainBr.dc.html" aria-label="Profile" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6"/></svg></a></nav>
+</sc-if>
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ true }}">
+<div style="height:28px;flex:none"></div>
+<div style="flex:1;min-height:0;background:radial-gradient(360px circle at 5% 0%,rgba(185,214,164,.85),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(158,199,180,.7),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(211,223,174,.8),transparent 70%),#e7ede6;border-radius:32px 32px 0 0;display:flex;flex-direction:column">
+  <div style="padding:8px 14px 12px;border-bottom:1px solid rgba(18,48,32,.14);display:flex;flex-direction:column;gap:8px">
+    <div style="width:40px;height:5px;border-radius:3px;background:rgba(18,48,32,.28);align-self:center"></div>
+    <div style="display:flex;align-items:center;gap:10px"><button onClick="{{ close }}" aria-label="Close" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:rgba(18,48,32,.08);width:44px;font-size:20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto"><path d="M6 9.5l6 6 6-6"></path></svg></button><h1 style="margin:0;font-size:19px;flex:1">{{ name }}</h1><button onClick="{{ editExercise }}" aria-label="Edit exercise" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(18,48,32,.08);min-height:44px;width:44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4M13.5 6.5l4 4"></path></svg></button></div>
+  </div>
+  <div style="flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px">
+    <div style="color:#43554a">{{ muscle }}</div>
+    <sc-if value="{{ hasHistory }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;justify-content:space-between;background:rgba(18,48,32,.08);border-radius:12px;padding:14px"><span>Best weight</span><strong>{{ best }}</strong></div>
+    <div style="background:rgba(255,255,255,.66);border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:12px;flex:none;background:rgba(18,48,32,.08)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-weight:600">Top set</span><span style="font-size:13px;color:#43554a">{{ topNow }}</span></div><svg viewBox="0 0 320 100" width="100%" style="display:block;overflow:visible" role="img" aria-label="{{ topLine.label }}">
+<path d="M0 10H320M0 50H320M0 90H320" style="stroke:rgba(128,128,128,.22);stroke-width:1;fill:none"></path>
+<path d="{{ topLine.area }}" style="fill:#1f5a3d;opacity:.14"></path>
+<path d="{{ topLine.d }}" style="fill:none;stroke:#1f5a3d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path>
+<sc-for list="{{ topLine.dots }}" as="p" hint-placeholder-count="4"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ p.r }}" style="fill:#1f5a3d;stroke:#e7ede6;stroke-width:2"></circle><circle cx="{{ p.x }}" cy="{{ p.y }}" r="16" onClick="{{ p.pick }}" style="fill:transparent;cursor:pointer"></circle></sc-for>
+</svg><div style="display:flex;justify-content:space-between;font-size:12px;color:#43554a"><span>6 sessions ago</span><span>latest</span></div></div>
+    <div style="font-weight:600">Past sets</div>
+    <sc-for list="{{ history }}" as="h" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(18,48,32,.14);padding-bottom:10px"><span>{{ h.date }}</span><span style="color:#43554a">{{ h.sets }}</span></div></sc-for>
+</sc-if>
+    <sc-if value="{{ noHistory }}" hint-placeholder-val="{{ false }}">
+<div style="color:#43554a;text-align:center;padding:40px 10px">No sets logged yet.</div>
+</sc-if>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}">
+<div style="height:28px;flex:none"></div>
+<div style="flex:1;min-height:0;background:radial-gradient(360px circle at 5% 0%,rgba(185,214,164,.85),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(158,199,180,.7),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(211,223,174,.8),transparent 70%),#e7ede6;border-radius:32px 32px 0 0;display:flex;flex-direction:column">
+  <div style="padding:8px 14px 12px;border-bottom:1px solid rgba(18,48,32,.14);display:flex;flex-direction:column;gap:8px">
+    <div style="width:40px;height:5px;border-radius:3px;background:rgba(18,48,32,.28);align-self:center"></div>
+    <div style="display:flex;align-items:center;gap:10px"><button onClick="{{ close }}" aria-label="Back to exercises" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:rgba(18,48,32,.08);width:44px;font-size:20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto"><path d="M6 9.5l6 6 6-6"></path></svg></button><h1 style="margin:0;font-size:19px">{{ exTitle }}</h1></div>
+  </div>
+  <div style="flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px">
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#43554a">Name<input placeholder="Cable Crunch" value="{{ draft }}" onChange="{{ typeName }}" style="font:inherit;font-size:16px;color:#122018;background:rgba(18,48,32,.08);border:0;border-radius:14px;min-height:44px;width:100%;box-sizing:border-box;padding:0 12px;flex:none"></label>
+    <div style="font-size:13px;color:#43554a">Muscle</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;flex:none"><sc-for list="{{ muscleChoices }}" as="x" hint-placeholder-count="3"><button onClick="{{ x.pick }}" aria-pressed="{{ x.on }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:{{ x.color }};padding:0 14px">{{ x.label }}</button></sc-for></div>
+    <div role="status" style="color:#b3261e;font-size:13px">{{ error }}</div>
+    <button onClick="{{ save }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:44px;cursor:pointer;background:#1f5a3d;min-height:52px;flex:none">Save exercise</button>
+    <sc-if value="{{ canDelete }}" hint-placeholder-val="{{ false }}"><button onClick="{{ askEx }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(18,48,32,.08);color:#b3261e;flex:none">Delete exercise</button></sc-if>
+    <sc-if value="{{ confirmEx }}" hint-placeholder-val="{{ false }}"><div style="color:#43554a;line-height:1.5">Delete this exercise? Past workouts keep it.</div><button onClick="{{ deleteEx }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#c62828;flex:none">Yes, delete it</button><button onClick="{{ keepEx }}" style="font:inherit;color:#122018;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(18,48,32,.08);flex:none">Cancel</button></sc-if>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = Object.assign({ kcal: 2200, split: { c: 50, p: 25, f: 25 }, tab: 'Overview', range: '1 month', filter: 'All', query: '', view: 'page', open: 'Bench Press (Barbell)', draft: '', muscle: '', error: '',
+    exercises: [["Bench Press (Barbell)","Chest"],["Incline Press (Dumbbell)","Chest"],["Chest Fly (Machine)","Chest"],["Squat (Barbell)","Legs"],["Deadlift (Barbell)","Back"],["Pull Up (Weighted)","Back"],["Lat Pulldown","Back"],["Shoulder Press (Dumbbell)","Shoulders"],["Lateral Raise (Machine)","Shoulders"],["Bicep Curl (Barbell)","Arms"],["Hammer Curl (Dumbbell)","Arms"],["Triceps Pushdown","Arms"],["Triceps Extension (Cable)","Arms"]], workouts: [{"id":"w1","ago":0,"name":"Upper (Arms)","minutes":48,"exercises":[{"name":"Shoulder Press (Dumbbell)","sets":[[20,10],[20,10],[20,10]]},{"name":"Triceps Pushdown","sets":[[25,12],[25,12],[25,12]]},{"name":"Bicep Curl (Barbell)","sets":[[30,10],[30,10],[30,10]]},{"name":"Chest Fly (Machine)","sets":[[40,12],[40,12],[40,12],[41,10]]}]},{"id":"w2","ago":2,"name":"Upper (Back)","minutes":52,"exercises":[{"name":"Lateral Raise (Machine)","sets":[[10,15],[10,15],[10,15],[11,12]]},{"name":"Pull Up (Weighted)","sets":[[10,8],[10,8],[10,8]]},{"name":"Triceps Extension (Cable)","sets":[[30,12],[30,12],[30,12]]},{"name":"Hammer Curl (Dumbbell)","sets":[[18,12],[18,12],[18,12]]},{"name":"Lat Pulldown","sets":[[55,10],[55,10],[55,10]]}]},{"id":"w3","ago":4,"name":"Upper (Chest)","minutes":45,"exercises":[{"name":"Bench Press (Barbell)","sets":[[60,5],[55,8],[55,8]]},{"name":"Incline Press (Dumbbell)","sets":[[24,10],[24,10],[24,10],[11,10]]},{"name":"Chest Fly (Machine)","sets":[[40,12],[40,12],[40,12]]},{"name":"Triceps Pushdown","sets":[[25,10],[25,10]]}]}], editing: null, confirmEx: false, origin: {} }, {"view":"detail","tab":"Exercises"});
+
+  constructor(...a) { super(...a); Object.assign(this.state, { view: 'new', editing: 'Bench Press (Barbell)', draft: 'Bench Press (Barbell)', muscle: 'Chest' }); }
+
+  renderVals() {
+    const s = this.state;
+    const muscles = ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
+    const chip = (labels, current, key) => labels.map((label) => ({ label, on: label === current, color: label === current ? '#1f5a3d' : 'rgba(18,48,32,.08)', pick: () => this.setState({ [key]: label, error: '' }) }));
+    const bar = (values, floor) => values.map((v) => ({ h: Math.round((v - floor) / (Math.max(...values) - floor) * 100) + '%' }));
+    const data = {
+      '1 month': { volume: [9, 11, 10, 12], sets: [32, 40, 14, 18, 26, 0], weights: [70, 69.8, 69.6, 69.3] },
+      '3 months': { volume: [7, 8, 9, 8, 10, 11, 10, 12], sets: [96, 112, 48, 54, 78, 6], weights: [71.2, 70.8, 70.9, 70.3, 70, 69.3] },
+      '1 year': { volume: [4, 5, 6, 6, 7, 8, 7, 9, 10, 10, 11, 12], sets: [380, 420, 210, 230, 300, 40], weights: [74, 73, 72.6, 72, 71, 70.4, 69.3] },
+    }[s.range];
+    const most = Math.max(...data.sets);
+    const known = { 'Bench Press (Barbell)': [50, 52.5, 55, 55, 57.5, 60], 'Squat (Barbell)': [65, 70, 70, 75, 80, 80] };
+    const top = known[s.origin[s.open] || s.open];
+    const current = s.exercises.find((e) => e[0] === s.open) || ['', ''];
+    const at = (key, n) => (s[key] === undefined || s[key] >= n ? n - 1 : s[key]);
+    const columns = (values, key, name) => values.map((v, i) => ({ h: Math.max(4, Math.round(v / Math.max(...values) * 92)) + '%', fade: i === at(key, values.length) ? 1 : 0.38, label: name(v, i), pick: () => this.setState({ [key]: i }) }));
+    const curve = (values, key, unit) => {
+      if (!values.length) return { d: '', area: '', dots: [], label: '' };
+      const min = Math.min(...values), span = Math.max(...values) - min || 1;
+      const pts = values.map((v, i) => [Math.round(6 + i * 308 / Math.max(1, values.length - 1)), Math.round(16 + (1 - (v - min) / span) * 64)]);
+      const d = 'M' + pts.map((p) => p.join(' ')).join(' L');
+      return { d, area: d + ' L' + pts[pts.length - 1][0] + ' 90 L' + pts[0][0] + ' 90 Z', label: 'From ' + values[0] + ' to ' + values[values.length - 1] + ' ' + unit,
+        dots: pts.map(([x, y], i) => ({ x, y, r: i === at(key, values.length) ? 5 : 2.5, pick: () => this.setState({ [key]: i }) })) };
+    };
+    return { goal: s.kcal.toLocaleString('en-US'), proteinGoal: Math.round(s.kcal * s.split.p / 400), since: { '1 month': '4 weeks ago', '3 months': '3 months ago', '1 year': '1 year ago' }[s.range],
+      volumeNow: data.volume[at('pickV', data.volume.length)] + ' t', weightNow: data.weights[at('pickW', data.weights.length)].toFixed(1) + ' kg', topNow: top ? top[at('pickT', top.length)] + ' kg' : '',
+      weightLine: curve(data.weights, 'pickW', 'kg'), topLine: curve(top || [], 'pickT', 'kg'), isPage: s.view === 'page', isDetail: s.view === 'detail', isNew: s.view === 'new',
+      isOverview: s.tab === 'Overview', isList: s.tab === 'Exercises',
+      tabs: chip(['Overview', 'Exercises'], s.tab, 'tab'),
+      ranges: chip(['1 month', '3 months', '1 year'], s.range, 'range'),
+      rangeName: s.range,
+      volume: columns(data.volume, 'pickV', (v) => v + ' tonnes'), weights: bar(data.weights, Math.min(...data.weights) - 1),
+      perMuscle: muscles.map((name, i) => ({ name, sets: data.sets[i], width: Math.round(data.sets[i] / most * 100) + '%' })),
+      filters: chip(['All', ...muscles], s.filter, 'filter'),
+      query: s.query, search: (ev) => this.setState({ query: ev.target.value }),
+      exercises: s.exercises
+        .filter(([name, muscle]) => (s.filter === 'All' || muscle === s.filter) && name.toLowerCase().includes(s.query.toLowerCase()))
+        .map(([name, muscle]) => ({ name, muscle, open: () => this.setState({ view: 'detail', open: name }) })),
+      toNew: () => this.setState({ view: 'new', editing: null, confirmEx: false, draft: '', muscle: '', error: '' }),
+      first: !s.workouts.length, hasData: !!s.workouts.length,
+      editExercise: () => this.setState({ view: 'new', editing: s.open, confirmEx: false, draft: s.open, muscle: current[1], error: '' }),
+      exTitle: s.editing ? 'Edit exercise' : 'New exercise', canDelete: !!s.editing && !s.confirmEx, confirmEx: s.confirmEx,
+      askEx: () => this.setState({ confirmEx: true }), keepEx: () => this.setState({ confirmEx: false }),
+      deleteEx: () => this.setState({ view: 'page', tab: 'Exercises', editing: null, confirmEx: false, exercises: s.exercises.filter((e) => e[0] !== s.editing) }),
+      close: () => this.setState({ view: 'page' }),
+      name: current[0], muscle: current[1], hasHistory: !!top, noHistory: !top,
+      best: top ? Math.max(...top) + ' kg' : '',
+      progress: top ? bar(top, Math.min(...top) - 10) : [],
+      history: top ? [['28 Dec', 5], ['21 Dec', 4], ['14 Dec', 3]].map(([date, i]) => ({ date, sets: '3 sets · top ' + top[i] + ' kg' })) : [],
+      draft: s.draft, typeName: (ev) => this.setState({ draft: ev.target.value, error: '' }),
+      muscleChoices: chip(muscles, s.muscle, 'muscle'),
+      error: s.error,
+      save: () => {
+        const name = s.draft.trim();
+        if (!name) return this.setState({ error: 'Give the exercise a name.' });
+        if (s.exercises.some((e) => e[0] !== s.editing && e[0].toLowerCase() === name.toLowerCase())) return this.setState({ error: 'You already have that exercise.' });
+        if (!s.muscle) return this.setState({ error: 'Choose a muscle.' });
+        if (s.editing) return this.setState({ view: 'detail', open: name, editing: null, origin: { ...s.origin, [name]: s.origin[s.editing] || s.editing },
+          exercises: s.exercises.map((e) => e[0] === s.editing ? [name, s.muscle] : e),
+          workouts: s.workouts.map((w) => ({ ...w, exercises: w.exercises.map((e) => e.name === s.editing ? { ...e, name } : e) })) });
+        this.setState({ exercises: [[name, s.muscle], ...s.exercises], view: 'page', tab: 'Exercises', filter: 'All', query: '' });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

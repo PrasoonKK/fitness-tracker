@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Workout finished</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Doto:wght@700&display=swap"><style>body{margin:0}
+button{font-family:inherit;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+button:active{transform:scale(0.97)}
+@keyframes bloomA{from{transform:scale(0);opacity:0}20%{opacity:1}to{transform:scale(12);opacity:1}}@keyframes bloomB{from{transform:scale(0);opacity:0}20%{opacity:1}to{transform:scale(12);opacity:1}}@keyframes fadeA{from{opacity:0}to{opacity:1}}@keyframes fadeB{from{opacity:0}to{opacity:1}}button:focus-visible{outline:3px solid #cbe4a8;outline-offset:2px}
+@keyframes focusA{from{opacity:0;filter:blur(10px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}@keyframes focusB{from{opacity:0;filter:blur(10px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes popA{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:none}}@keyframes popB{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:none}}
+@keyframes rollA{from{transform:translateY(0)}to{transform:translateY(var(--to))}}@keyframes rollB{from{transform:translateY(0)}to{transform:translateY(var(--to))}}
+@keyframes growXA{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes growXB{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growYA{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes growYB{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important;transition-delay:0ms!important}}</style></helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(360px circle at 5% 0%,rgba(63,115,80,.55),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(31,90,74,.55),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(86,112,58,.45),transparent 70%),#0b1b13;color:#f1f7ee;font-family:'Geist',sans-serif;color-scheme:dark">
+
+<div style="padding:24px 16px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:24px;font-weight:400;letter-spacing:-.03em">Upper (Arms)</h2><button onClick="{{ finish }}" style="font:inherit;font-weight:600;font-size:16px;border:0;cursor:pointer;min-height:56px;border-radius:28px;background:#cbe4a8;color:#142414;min-height:48px;padding:0 24px">Finish</button></div>
+  <p style="font-size:14px;color:#b7c9b9">48:12, 14 sets. Tap Finish.</p>
+</div>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:266px;top:-32px;width:160px;height:160px;border-radius:50%;background:#1d4a31;animation:bloom{{ k }} 620ms cubic-bezier(0.32,0.72,0,1) both"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(300px circle at 50% 28%,rgba(203,228,168,.34),transparent 70%),radial-gradient(360px circle at 100% 100%,rgba(63,143,87,.5),transparent 70%);animation:fade{{ k }} 700ms ease 300ms both"></div>
+  <div style="position:absolute;inset:0;box-sizing:border-box;padding:88px 16px 24px;display:flex;flex-direction:column;gap:8px">
+    <h2 style="margin:0;text-align:center;font-size:20px;font-weight:400;animation:focus{{ k }} 460ms cubic-bezier(0.23,1,0.32,1) 320ms both">Workout saved</h2>
+    <div style="text-align:center;margin:32px 0 4px;font-weight:300;letter-spacing:-.045em;line-height:1;font-size:104px;animation:focus{{ k }} 460ms cubic-bezier(0.23,1,0.32,1) 380ms both"><span aria-label="4,250" role="img" style="display:inline-flex;height:1em;overflow:hidden;line-height:1"><span aria-hidden="true" style="position:relative;height:1em"><span style="visibility:hidden">4</span><span style="position:absolute;left:0;top:0;display:flex;flex-direction:column;--to:-4em;animation:roll{{ k }} 900ms cubic-bezier(0.23,1,0.32,1) 440ms both"><span style="height:1em">0</span><span style="height:1em">1</span><span style="height:1em">2</span><span style="height:1em">3</span><span style="height:1em">4</span><span style="height:1em">5</span><span style="height:1em">6</span><span style="height:1em">7</span><span style="height:1em">8</span><span style="height:1em">9</span></span></span><span aria-hidden="true">,</span><span aria-hidden="true" style="position:relative;height:1em"><span style="visibility:hidden">2</span><span style="position:absolute;left:0;top:0;display:flex;flex-direction:column;--to:-2em;animation:roll{{ k }} 900ms cubic-bezier(0.23,1,0.32,1) 530ms both"><span style="height:1em">0</span><span style="height:1em">1</span><span style="height:1em">2</span><span style="height:1em">3</span><span style="height:1em">4</span><span style="height:1em">5</span><span style="height:1em">6</span><span style="height:1em">7</span><span style="height:1em">8</span><span style="height:1em">9</span></span></span><span aria-hidden="true" style="position:relative;height:1em"><span style="visibility:hidden">5</span><span style="position:absolute;left:0;top:0;display:flex;flex-direction:column;--to:-5em;animation:roll{{ k }} 900ms cubic-bezier(0.23,1,0.32,1) 575ms both"><span style="height:1em">0</span><span style="height:1em">1</span><span style="height:1em">2</span><span style="height:1em">3</span><span style="height:1em">4</span><span style="height:1em">5</span><span style="height:1em">6</span><span style="height:1em">7</span><span style="height:1em">8</span><span style="height:1em">9</span></span></span><span aria-hidden="true" style="position:relative;height:1em"><span style="visibility:hidden">0</span><span style="position:absolute;left:0;top:0;display:flex;flex-direction:column;--to:-0em;animation:roll{{ k }} 900ms cubic-bezier(0.23,1,0.32,1) 620ms both"><span style="height:1em">0</span><span style="height:1em">1</span><span style="height:1em">2</span><span style="height:1em">3</span><span style="height:1em">4</span><span style="height:1em">5</span><span style="height:1em">6</span><span style="height:1em">7</span><span style="height:1em">8</span><span style="height:1em">9</span></span></span></span></div>
+    <p style="margin:0 0 40px;text-align:center;color:#b7c9b9;animation:focus{{ k }} 460ms cubic-bezier(0.23,1,0.32,1) 440ms both">kg lifted</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div style="background:rgba(255,255,255,.07);border:1px solid rgba(235,255,230,.16);border-radius:28px;box-sizing:border-box;padding:16px;padding:12px 16px;animation:focus{{ k }} 460ms cubic-bezier(0.23,1,0.32,1) 620ms both"><div style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:32px">48</div><div style="font-size:12px;color:#b7c9b9;margin-top:4px">minutes</div></div><div style="background:rgba(255,255,255,.07);border:1px solid rgba(235,255,230,.16);border-radius:28px;box-sizing:border-box;padding:16px;padding:12px 16px;animation:focus{{ k }} 460ms cubic-bezier(0.23,1,0.32,1) 680ms both"><div style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:32px">14</div><div style="font-size:12px;color:#b7c9b9;margin-top:4px">sets</div></div><div style="background:rgba(255,255,255,.07);border:1px solid rgba(235,255,230,.16);border-radius:28px;box-sizing:border-box;padding:16px;padding:12px 16px;animation:focus{{ k }} 460ms cubic-bezier(0.23,1,0.32,1) 740ms both"><div style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:32px">3</div><div style="font-size:12px;color:#b7c9b9;margin-top:4px">exercises</div></div></div>
+    <div style="border-radius:28px;background:#cbe4a8;color:#142414;padding:16px 20px;animation:focus{{ k }} 520ms cubic-bezier(0.23,1,0.32,1) 960ms both"><div style="font-weight:600">New record</div><div style="font-size:14px">Bench press, 60 kg</div></div>
+    <button onClick="{{ reset }}" style="font:inherit;font-weight:600;font-size:16px;border:0;cursor:pointer;min-height:56px;border-radius:28px;background:#cbe4a8;color:#142414;margin-top:auto;animation:focus{{ k }} 460ms cubic-bezier(0.23,1,0.32,1) 1040ms both">Done</button>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { done: false, n: 0 };
+  renderVals() {
+    return { done: this.state.done, k: this.state.n % 2 ? 'B' : 'A',
+      finish: () => this.setState({ done: true, n: this.state.n + 1 }), reset: () => this.setState({ done: false }) };
+  }
+}
+</script>
+</body>
+</html>

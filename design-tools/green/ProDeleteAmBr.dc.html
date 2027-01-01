@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delete all data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Doto:wght@700&display=swap"><style>body{margin:0}
+a{color:#17151c}
+button[data-trained="yes"]{background:#ffbe55;color:#201400;border:0}
+button[data-trained="no"]{background:rgba(255,255,255,.66);color:#4d4955;border:1px solid rgba(23,21,28,.14)}
+button[data-trained][aria-pressed="true"]{outline:2px solid #17151c;outline-offset:2px}
+h1,h2{font-weight:500;letter-spacing:-.025em}
+button,input{font-family:inherit}
+*{scrollbar-width:none}
+[style*="background:#ffbe55"],[style*="background: rgb(255, 190, 85)"]{color:#201400!important}
+[style*="background:#c62828"],[style*="background: rgb(198, 40, 40)"]{color:#fff!important}
+input::placeholder{color:#4d4955}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffbe55;outline-offset:2px}
+button,a{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+button:active{transform:scale(0.97)}
+@media (prefers-reduced-motion:reduce){button,a{transition:none}button:active{transform:none}}</style></helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;color:#17151c;font-family:'Geist',sans-serif;color-scheme:light;display:flex;flex-direction:column">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:8px">
+  <h1 style="margin:0 0 4px;font-size:28px;font-weight:400">Profile</h1>
+  <div style="background:rgba(255,255,255,.66);border-radius:28px;padding:16px;display:flex;align-items:center;gap:14px;flex:none">
+    <div aria-hidden="true" style="width:52px;height:52px;border-radius:50%;background:rgba(23,21,28,.08)"></div>
+    <div><div style="font-size:18px;font-weight:600">{{ who }}</div><div style="color:#4d4955;font-size:14px">{{ status }}</div></div>
+  </div>
+  <h2 style="margin:6px 0 0;font-size:14px;color:#4d4955">Body and goals</h2>
+  <button onClick="{{ editWeight }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left"><span>Body weight</span><span style="color:#4d4955">{{ weight }} kg ›</span></button>
+  <button onClick="{{ editKcal }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left"><span>Calorie goal</span><span style="color:#4d4955">{{ kcal }} ›</span></button>
+  <button onClick="{{ openMacros }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left"><span>Macro goals</span><span style="color:#4d4955">{{ macroText }} ›</span></button>
+  <button onClick="{{ openRest }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left"><span>Rest timer</span><span style="color:#4d4955">{{ restText }} ›</span></button>
+  <h2 style="margin:6px 0 0;font-size:14px;color:#4d4955">Account</h2>
+  <button onClick="{{ toggleSignIn }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left"><span>{{ signLabel }}</span></button>
+  <h2 style="margin:6px 0 0;font-size:14px;color:#4d4955">AI logging</h2>
+  <button onClick="{{ openAi }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left"><span>Provider and key</span><span style="color:#4d4955">{{ provider }} ›</span></button>
+  <h2 style="margin:6px 0 0;font-size:14px;color:#4d4955">Your data</h2>
+  <button onClick="{{ exportData }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left"><span>Export backup</span></button>
+  <button onClick="{{ importData }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left"><span>Import backup</span></button>
+  <button onClick="{{ openDelete }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.66);flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;text-align:left;color:#b3261e"><span>Delete all data</span></button>
+  <div role="status" style="color:#4d4955;font-size:13px">{{ notice }}</div>
+</div>
+<nav aria-label="Pages" style="flex:none;box-sizing:border-box;height:72px;margin:8px 24px 16px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:36px;background:rgba(19,17,29,.92);border:1px solid rgba(255,255,255,.16)"><a href="MainAmBr.dc.html" aria-label="Home" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a><a href="WorkoutsAmBr.dc.html" aria-label="Workouts" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></a><a href="CalDayAmBr.dc.html" aria-label="Calories" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 3 3 4 2-2 2-6 1-9z"/></svg></a><a href="AnaOverviewAmBr.dc.html" aria-label="Analytics" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></a><a href="ProMainAmBr.dc.html" aria-label="Profile" aria-current="page" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f5f4f0;color:#14121c;box-shadow:0 0 0 2px #13111d,0 0 0 4px #f5c27e"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6"/></svg></a></nav>
+<sc-if value="{{ isGoal }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column">
+<button onClick="{{ close }}" aria-label="Close" style="flex:1;border:0;background:rgba(0,0,0,.6);cursor:pointer"></button>
+<div style="background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;border-radius:32px 32px 0 0;padding:8px 14px 24px;display:flex;flex-direction:column;gap:12px">
+  <div style="width:40px;height:5px;border-radius:3px;background:rgba(23,21,28,.28);align-self:center"></div>
+  <h2 style="margin:4px 0;font-size:19px">{{ editName }}</h2>
+  <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#4d4955">{{ editName }}
+    <input inputmode="decimal" value="{{ draft }}" onChange="{{ type }}" style="font:inherit;font-size:16px;color:#17151c;background:rgba(23,21,28,.08);border:0;border-radius:14px;min-height:48px;width:100%;box-sizing:border-box;padding:0 12px;font-size:22px"></label>
+  <div role="status" style="color:#b3261e;font-size:13px">{{ error }}</div>
+  <button onClick="{{ save }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#ffbe55">Save</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isMacros }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column">
+<button onClick="{{ close }}" aria-label="Close" style="flex:1;border:0;background:rgba(0,0,0,.6);cursor:pointer"></button>
+<div style="background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;border-radius:32px 32px 0 0;padding:8px 14px 24px;display:flex;flex-direction:column;gap:12px">
+  <div style="width:40px;height:5px;border-radius:3px;background:rgba(23,21,28,.28);align-self:center"></div>
+  <h2 style="margin:4px 0 0;font-size:19px">Macro goals</h2>
+  <div style="font-size:13px;color:#4d4955">Split of your {{ kcal }} calories. Changing one adjusts the other two.</div>
+  <sc-for list="{{ macroRows }}" as="m" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px">
+    <div style="flex:1"><div style="font-weight:600">{{ m.name }}</div><div style="font-size:13px;color:#4d4955">{{ m.grams }} g</div></div>
+    <button onClick="{{ m.less }}" aria-label="{{ m.lessLabel }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;cursor:pointer;background:rgba(23,21,28,.08);width:44px;min-height:44px;font-size:20px">−</button>
+    <span style="width:52px;text-align:center;font-size:18px">{{ m.pct }}%</span>
+    <button onClick="{{ m.more }}" aria-label="{{ m.moreLabel }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;cursor:pointer;background:rgba(23,21,28,.08);width:44px;min-height:44px;font-size:20px">+</button>
+  </div></sc-for>
+  <button onClick="{{ close }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#ffbe55">Done</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isRest }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.6);z-index:4">
+<div style="background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;border-radius:32px 32px 0 0;padding:8px 14px 24px;display:flex;flex-direction:column;gap:12px">
+  <div style="width:40px;height:5px;border-radius:3px;background:rgba(23,21,28,.28);align-self:center"></div>
+  <h2 style="margin:4px 0;font-size:19px">Rest timer</h2>
+  <div style="font-size:13px;color:#4d4955">Starts when you tick a set.</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:24px;padding:8px"><button onClick="{{ restLess }}" aria-label="Shorter rest" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(23,21,28,.08);width:56px;font-size:22px">−</button><strong style="font-size:34px;min-width:90px;text-align:center;font-weight:400">{{ restText }}</strong><button onClick="{{ restMore }}" aria-label="Longer rest" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(23,21,28,.08);width:56px;font-size:22px">+</button></div>
+  <button onClick="{{ close }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#ffbe55">Done</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isAi }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column">
+<button onClick="{{ close }}" aria-label="Close" style="flex:1;border:0;background:rgba(0,0,0,.6);cursor:pointer"></button>
+<div style="background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;border-radius:32px 32px 0 0;padding:8px 14px 24px;display:flex;flex-direction:column;gap:12px">
+  <div style="width:40px;height:5px;border-radius:3px;background:rgba(23,21,28,.28);align-self:center"></div>
+  <h2 style="margin:4px 0;font-size:19px">AI logging</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><sc-for list="{{ providers }}" as="p" hint-placeholder-count="2"><button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:{{ p.color }}">{{ p.label }}</button></sc-for></div>
+  <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#4d4955">Your API key
+    <input disabled placeholder="Not entered in this mockup" style="font:inherit;font-size:16px;color:#17151c;background:rgba(23,21,28,.08);border:0;border-radius:14px;min-height:48px;width:100%;box-sizing:border-box;padding:0 12px"></label>
+  <div style="font-size:13px;color:#4d4955;line-height:1.4">The key stays on this phone. What you type or dictate is sent to the provider you choose.</div>
+  <button onClick="{{ close }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#ffbe55">Done</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isDelete }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column">
+<button onClick="{{ close }}" aria-label="Close" style="flex:1;border:0;background:rgba(0,0,0,.6);cursor:pointer"></button>
+<div style="background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;border-radius:32px 32px 0 0;padding:8px 14px 24px;display:flex;flex-direction:column;gap:12px">
+  <div style="width:40px;height:5px;border-radius:3px;background:rgba(23,21,28,.28);align-self:center"></div>
+  <h2 style="margin:4px 0;font-size:19px">Delete all data?</h2>
+  <div style="line-height:1.5">This removes every workout, food, exercise and weight entry. It cannot be undone.</div>
+  <button onClick="{{ exportData }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(23,21,28,.08)">Export a backup first</button>
+  <div role="status" style="color:#4d4955;font-size:13px">{{ notice }}</div>
+  <button onClick="{{ wipe }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#c62828">Delete everything</button>
+  <button onClick="{{ close }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(23,21,28,.08)">Cancel</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { rest: 90, view: 'delete', field: 'kcal', draft: '2200', error: '', notice: '', signedIn: false, provider: 'Gemini', weight: 69.3, kcal: 2200, split: { c: 50, p: 25, f: 25 } };
+
+  renderVals() {
+    const s = this.state;
+    const names = { weight: 'Body weight (kg)', kcal: 'Calorie goal' };
+    const edit = (field) => () => this.setState({ view: 'goal', field, draft: String(s[field] ?? ''), error: '', notice: '' });
+    return {
+      isGoal: s.view === 'goal', isAi: s.view === 'ai', isDelete: s.view === 'delete',
+      who: s.signedIn ? 'Your name' : 'Guest',
+      status: s.signedIn ? 'Signed in with Google · synced' : 'Saved on this phone only',
+      signLabel: s.signedIn ? 'Sign out' : 'Sign in with Google',
+      toggleSignIn: () => this.setState({ signedIn: !s.signedIn, notice: '' }),
+      weight: s.weight ?? '—', kcal: s.kcal.toLocaleString('en-US'), provider: s.provider,
+      editWeight: edit('weight'), editKcal: edit('kcal'),
+      isRest: s.view === 'rest', openRest: () => this.setState({ view: 'rest', notice: '' }),
+      restText: Math.floor(s.rest / 60) + ':' + String(s.rest % 60).padStart(2, '0'),
+      restLess: () => this.setState({ rest: Math.max(15, s.rest - 15) }), restMore: () => this.setState({ rest: Math.min(600, s.rest + 15) }),
+      openMacros: () => this.setState({ view: 'macros', last: null, notice: '' }), isMacros: s.view === 'macros',
+      macroText: 'C ' + s.split.c + '% · P ' + s.split.p + '% · F ' + s.split.f + '%',
+      macroRows: [['c', 'Carbs'], ['p', 'Protein'], ['f', 'Fat']].map(([key, name]) => {
+        const move = (by) => () => {
+          // Share what is left in the proportion the other two had before this macro was touched,
+          // so pressing + then − comes back to where it started.
+          const base = s.last === key ? s.base : s.split;
+          const value = Math.min(100, Math.max(0, s.split[key] + by));
+          const [a, b] = ['c', 'p', 'f'].filter((k) => k !== key);
+          const both = base[a] + base[b], first = Math.round((100 - value) * (both ? base[a] / both : 0.5));
+          this.setState({ split: { [key]: value, [a]: first, [b]: 100 - value - first }, base, last: key });
+        };
+        return { name, pct: s.split[key], grams: Math.round(s.kcal * s.split[key] / 100 / (key === 'f' ? 9 : 4)), less: move(-5), more: move(5), lessLabel: 'Less ' + name.toLowerCase(), moreLabel: 'More ' + name.toLowerCase() };
+      }),
+      editName: names[s.field], draft: s.draft, error: s.error,
+      type: (e) => this.setState({ draft: e.target.value, error: '' }),
+      save: () => {
+        const n = Number(s.draft);
+        if (!(n > 0)) return this.setState({ error: 'Enter a number above zero.' });
+        this.setState({ view: 'page', [s.field]: n });
+      },
+      openAi: () => this.setState({ view: 'ai', notice: '' }),
+      providers: ['Gemini', 'OpenAI-compatible'].map((label) => ({ label, on: label === s.provider, color: label === s.provider ? '#ffbe55' : 'rgba(23,21,28,.08)', pick: () => this.setState({ provider: label }) })),
+      exportData: () => this.setState({ notice: 'Preview: a backup file would download here.' }),
+      importData: () => this.setState({ notice: 'Preview: you would pick a backup file here.' }),
+      openDelete: () => this.setState({ view: 'delete', notice: '' }),
+      wipe: () => this.setState({ view: 'page', weight: null, previous: null, entries: [], foods: [], workouts: [], routines: [], notice: 'All data deleted (preview).' }),
+      notice: s.notice,
+      close: () => this.setState({ view: 'page' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

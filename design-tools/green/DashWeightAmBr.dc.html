@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log weight</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Doto:wght@700&display=swap"><style>body{margin:0}
+a{color:#17151c}
+button[data-trained="yes"]{background:#ffbe55;color:#201400;border:0}
+button[data-trained="no"]{background:rgba(255,255,255,.66);color:#4d4955;border:1px solid rgba(23,21,28,.14)}
+button[data-trained][aria-pressed="true"]{outline:2px solid #17151c;outline-offset:2px}
+h1,h2{font-weight:500;letter-spacing:-.025em}
+button,input{font-family:inherit}
+*{scrollbar-width:none}
+[style*="background:#ffbe55"],[style*="background: rgb(255, 190, 85)"]{color:#201400!important}
+[style*="background:#c62828"],[style*="background: rgb(198, 40, 40)"]{color:#fff!important}
+input::placeholder{color:#4d4955}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffbe55;outline-offset:2px}
+button,a{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+button:active{transform:scale(0.97)}
+@media (prefers-reduced-motion:reduce){button,a{transition:none}button:active{transform:none}}</style></helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;position:relative;background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;color:#17151c;font-family:'Geist',sans-serif;color-scheme:light;display:flex;flex-direction:column">
+<svg width="360" height="360" viewBox="0 0 360 360" aria-hidden="true" style="position:absolute;right:-150px;top:-90px;pointer-events:none;opacity:0.14"><circle cx="180" cy="180" r="178" fill="#2b2933"/><circle cx="180" cy="180" r="170" fill="none" stroke="#ffbe55" stroke-width="5"/><circle cx="180" cy="180" r="138" fill="#1b1a22"/><circle cx="180" cy="180" r="62" fill="#383541"/><circle cx="180" cy="180" r="34" fill="#a9a5b4"/><circle cx="180" cy="180" r="16" fill="#0b0a0f"/></svg><main style="position:relative;flex:1;min-height:0;box-sizing:border-box;padding:24px 16px 0;display:flex;flex-direction:column;gap:8px">
+  <header style="flex:none;padding:0 4px 8px">
+    <h1 style="margin:0;font-size:14px;font-weight:600;color:#4d4955">{{ dayTitle }}</h1>
+    <sc-if value="{{ notFirst }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;gap:8px;margin-top:20px"><span style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:72px">{{ lifted }}</span><span style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:24px">kg</span></div><sc-if value="{{ noLink }}" hint-placeholder-val="{{ true }}"><p style="margin:4px 0 16px;font-size:14px;color:#4d4955">{{ liftedText }}</p></sc-if><sc-if value="{{ canOpen }}" hint-placeholder-val="{{ false }}"><a href="PastWorkoutAmBr.dc.html" data-id="{{ openId }}" style="display:flex;align-items:center;min-height:38px;margin-bottom:2px;font-size:14px;font-weight:600;color:#17151c;text-decoration:none">{{ liftedText }} ›</a></sc-if></sc-if><sc-if value="{{ first }}" hint-placeholder-val="{{ false }}"><p style="margin:20px 0 16px;max-width:260px;font-weight:300;letter-spacing:-.045em;line-height:1;font-size:38px;line-height:1.1">Let’s log your first workout.</p></sc-if>
+    <div style="display:flex;justify-content:space-between"><sc-for list="{{ week }}" as="d" hint-placeholder-count="7"><button onClick="{{ d.pick }}" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}" data-trained="{{ d.trained }}" style="width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;font:inherit;font-size:13px;font-weight:700">{{ d.letter }}</button></sc-for></div>
+  </header>
+  <button onClick="{{ openStart }}" style="flex:none;font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;min-height:56px;border-radius:28px;background:#ffbe55;color:#201400">Start workout</button>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:8px">
+    <section style="background:rgba(255,255,255,.66);border:1px solid rgba(23,21,28,.14);border-radius:28px;box-sizing:border-box;padding:16px;grid-column:1 / -1">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <a href="CalDayAmBr.dc.html" style="text-decoration:none;color:#17151c"><div style="font-size:13px;font-weight:600;color:#4d4955">{{ foodLabel }} ›</div><div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><span style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:36px">{{ left }}</span><span style="font-size:13px;color:#4d4955">{{ leftWord }}</span></div></a>
+        <a href="CalAddAmBr.dc.html" style="text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:22px;background:rgba(23,21,28,.08);color:#17151c">+ Add food</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px"><div><div style="font-size:12px;color:#4d4955">Protein</div><div style="font-size:14px;font-weight:700;margin:2px 0 8px">{{ protein }}</div><div style="height:6px;border-radius:3px;background:rgba(23,21,28,.14)"><div style="width:{{ proteinBar }};height:6px;border-radius:3px;background:#ffbe55"></div></div></div><div><div style="font-size:12px;color:#4d4955">Carbs</div><div style="font-size:14px;font-weight:700;margin:2px 0 8px">{{ carbs }}</div><div style="height:6px;border-radius:3px;background:rgba(23,21,28,.14)"><div style="width:{{ carbsBar }};height:6px;border-radius:3px;background:#ffbe55"></div></div></div><div><div style="font-size:12px;color:#4d4955">Fat</div><div style="font-size:14px;font-weight:700;margin:2px 0 8px">{{ fat }}</div><div style="height:6px;border-radius:3px;background:rgba(23,21,28,.14)"><div style="width:{{ fatBar }};height:6px;border-radius:3px;background:#ffbe55"></div></div></div></div>
+    </section>
+    <section style="background:rgba(255,255,255,.66);border:1px solid rgba(23,21,28,.14);border-radius:28px;box-sizing:border-box;padding:16px;grid-row:span 2;display:flex;flex-direction:column;min-height:0">
+      <div style="font-size:13px;font-weight:600;color:#4d4955">Volume</div><div style="font-size:12px;color:#4d4955">last 6 weeks</div>
+      <sc-if value="{{ notFirst }}" hint-placeholder-val="{{ true }}"><div role="img" aria-label="Weekly volume rising over six weeks" style="flex:1;min-height:0;display:flex;align-items:flex-end;gap:6px;margin-top:12px"><div style="flex:1;height:66%;border-radius:8px;background:rgba(23,21,28,.14)"></div><div style="flex:1;height:77%;border-radius:8px;background:rgba(23,21,28,.14)"></div><div style="flex:1;height:71%;border-radius:8px;background:rgba(23,21,28,.14)"></div><div style="flex:1;height:89%;border-radius:8px;background:rgba(23,21,28,.14)"></div><div style="flex:1;height:83%;border-radius:8px;background:rgba(23,21,28,.14)"></div><div style="flex:1;height:100%;border-radius:8px;background:#ffbe55"></div></div></sc-if><sc-if value="{{ first }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#4d4955;margin-top:12px;line-height:1.5">Shows after your first workout.</div></sc-if>
+    </section>
+    <a href="AnaOverviewAmBr.dc.html" style="background:rgba(255,255,255,.66);border:1px solid rgba(23,21,28,.14);border-radius:28px;box-sizing:border-box;padding:16px;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;text-align:left;text-decoration:none;color:#17151c;font:inherit"><div style="font-size:13px;font-weight:600;color:#4d4955">Latest record ›</div><sc-if value="{{ notFirst }}" hint-placeholder-val="{{ true }}"><div><div style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:30px">60 kg</div><div style="font-size:12px;color:#4d4955;margin-top:2px">Bench press</div></div></sc-if><sc-if value="{{ first }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#4d4955">None yet</div></sc-if></a>
+    <button onClick="{{ openWeight }}" style="background:rgba(255,255,255,.66);border:1px solid rgba(23,21,28,.14);border-radius:28px;box-sizing:border-box;padding:16px;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;text-align:left;text-decoration:none;color:#17151c;font:inherit;cursor:pointer"><div style="font-size:13px;font-weight:600;color:#4d4955">Body weight</div><div><div style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:30px">{{ weight }} kg {{ trend }}</div><div style="font-size:12px;color:#4d4955;margin-top:2px">Tap to log</div></div></button>
+  </div>
+</main>
+<nav aria-label="Pages" style="flex:none;box-sizing:border-box;height:72px;margin:8px 24px 16px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:36px;background:rgba(19,17,29,.92);border:1px solid rgba(255,255,255,.16)"><a href="MainAmBr.dc.html" aria-label="Home" aria-current="page" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f5f4f0;color:#14121c;box-shadow:0 0 0 2px #13111d,0 0 0 4px #f5c27e"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a><a href="WorkoutsAmBr.dc.html" aria-label="Workouts" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></a><a href="CalDayAmBr.dc.html" aria-label="Calories" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 3 3 4 2-2 2-6 1-9z"/></svg></a><a href="AnaOverviewAmBr.dc.html" aria-label="Analytics" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></a><a href="ProMainAmBr.dc.html" aria-label="Profile" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c5d1c8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6"/></svg></a></nav>
+<sc-if value="{{ isStart }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column">
+<button onClick="{{ close }}" aria-label="Close" style="flex:1;border:0;background:rgba(0,0,0,.6);cursor:pointer"></button>
+<div style="background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;border-radius:32px 32px 0 0;padding:8px 14px 24px;display:flex;flex-direction:column;gap:10px">
+  <div style="width:40px;height:5px;border-radius:3px;background:rgba(23,21,28,.28);align-self:center"></div>
+  <h2 style="margin:4px 0;font-size:19px">Start workout</h2>
+  <a href="EmptyAmBr.dc.html" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(23,21,28,.08);display:flex;align-items:center;padding:0 14px;text-decoration:none;box-sizing:border-box;flex:none">+&nbsp;&nbsp;Empty workout</a>
+  <div style="color:#4d4955;font-size:14px">My routines</div>
+  <sc-if value="{{ hasRoutines }}" hint-placeholder-val="{{ true }}"><a href="SheetAmBr.dc.html" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(23,21,28,.08);display:flex;align-items:center;padding:0 14px;text-decoration:none;box-sizing:border-box;flex:none">Upper (Arms)</a>
+  <a href="SheetAmBr.dc.html" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(23,21,28,.08);display:flex;align-items:center;padding:0 14px;text-decoration:none;box-sizing:border-box;flex:none">Upper (Back)</a>
+  <a href="SheetAmBr.dc.html" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(23,21,28,.08);display:flex;align-items:center;padding:0 14px;text-decoration:none;box-sizing:border-box;flex:none">Upper (Chest)</a></sc-if><sc-if value="{{ noRoutines }}" hint-placeholder-val="{{ false }}"><div style="color:#4d4955;line-height:1.5">No routines yet.</div></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isWeight }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column">
+<button onClick="{{ close }}" aria-label="Close" style="flex:1;border:0;background:rgba(0,0,0,.6);cursor:pointer"></button>
+<div style="background:radial-gradient(360px circle at 5% 0%,rgba(255,201,135,.8),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(201,194,238,.75),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(243,183,166,.75),transparent 70%),#efeae6;border-radius:32px 32px 0 0;padding:8px 14px 24px;display:flex;flex-direction:column;gap:10px">
+  <div style="width:40px;height:5px;border-radius:3px;background:rgba(23,21,28,.28);align-self:center"></div>
+  <h2 style="margin:4px 0;font-size:19px">Today’s weight</h2>
+  <label style="display:flex;flex-direction:column;gap:4px;color:#4d4955;font-size:13px">Body weight, kg
+    <input inputmode="decimal" value="{{ draft }}" onChange="{{ type }}" style="font:inherit;font-size:22px;color:#17151c;background:rgba(23,21,28,.08);border:0;border-radius:22px;min-height:52px;padding:0 14px"></label>
+  <div role="status" style="color:#b3261e;font-size:13px">{{ error }}</div>
+  <button onClick="{{ save }}" style="font:inherit;color:#17151c;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#ffbe55;min-height:52px">Save</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { day: 0, workouts: [{"id":"w1","ago":0,"name":"Upper (Arms)","minutes":48,"exercises":[{"name":"Shoulder Press (Dumbbell)","sets":[[20,10],[20,10],[20,10]]},{"name":"Triceps Pushdown","sets":[[25,12],[25,12],[25,12]]},{"name":"Bicep Curl (Barbell)","sets":[[30,10],[30,10],[30,10]]},{"name":"Chest Fly (Machine)","sets":[[40,12],[40,12],[40,12],[41,10]]}]},{"id":"w2","ago":2,"name":"Upper (Back)","minutes":52,"exercises":[{"name":"Lateral Raise (Machine)","sets":[[10,15],[10,15],[10,15],[11,12]]},{"name":"Pull Up (Weighted)","sets":[[10,8],[10,8],[10,8]]},{"name":"Triceps Extension (Cable)","sets":[[30,12],[30,12],[30,12]]},{"name":"Hammer Curl (Dumbbell)","sets":[[18,12],[18,12],[18,12]]},{"name":"Lat Pulldown","sets":[[55,10],[55,10],[55,10]]}]},{"id":"w3","ago":4,"name":"Upper (Chest)","minutes":45,"exercises":[{"name":"Bench Press (Barbell)","sets":[[60,5],[55,8],[55,8]]},{"name":"Incline Press (Dumbbell)","sets":[[24,10],[24,10],[24,10],[11,10]]},{"name":"Chest Fly (Machine)","sets":[[40,12],[40,12],[40,12]]},{"name":"Triceps Pushdown","sets":[[25,10],[25,10]]}]}], routines: ["Upper (Arms)","Upper (Back)","Upper (Chest)"], kcal: 2200, split: { c: 50, p: 25, f: 25 }, entries: [{"id":1,"ago":0,"meal":"Breakfast","qty":1,"name":"Eggs ×2","serving":"2 eggs","kcal":160,"p":13,"c":1,"f":11},{"id":2,"ago":0,"meal":"Breakfast","qty":1,"name":"Oats with milk","serving":"1 bowl","kcal":380,"p":16,"c":55,"f":10},{"id":3,"ago":0,"meal":"Lunch","qty":1,"name":"Paneer roti","serving":"1 plate","kcal":700,"p":34,"c":null,"f":null},{"id":4,"ago":1,"meal":"Breakfast","qty":1,"name":"Oats with milk","serving":"1 bowl","kcal":380,"p":16,"c":55,"f":10},{"id":5,"ago":1,"meal":"Lunch","qty":1,"name":"Dal rice","serving":"1 plate","kcal":650,"p":22,"c":105,"f":14},{"id":6,"ago":1,"meal":"Dinner","qty":1,"name":"Eggs ×2","serving":"2 eggs","kcal":160,"p":13,"c":1,"f":11},{"id":7,"ago":1,"meal":"Dinner","qty":1,"name":"Curd","serving":"1 bowl","kcal":100,"p":6,"c":null,"f":null},{"id":8,"ago":2,"meal":"Breakfast","qty":1,"name":"Eggs ×2","serving":"2 eggs","kcal":160,"p":13,"c":1,"f":11},{"id":9,"ago":2,"meal":"Breakfast","qty":1,"name":"Banana","serving":"1 medium","kcal":105,"p":1,"c":27,"f":0},{"id":10,"ago":2,"meal":"Lunch","qty":1,"name":"Paneer roti","serving":"1 plate","kcal":700,"p":34,"c":null,"f":null},{"id":11,"ago":2,"meal":"Dinner","qty":1,"name":"Dal rice","serving":"1 plate","kcal":650,"p":22,"c":105,"f":14},{"id":12,"ago":3,"meal":"Breakfast","qty":1,"name":"Oats with milk","serving":"1 bowl","kcal":380,"p":16,"c":55,"f":10},{"id":13,"ago":3,"meal":"Lunch","qty":1,"name":"Dal rice","serving":"1 plate","kcal":650,"p":22,"c":105,"f":14},{"id":14,"ago":3,"meal":"Dinner","qty":1,"name":"Dal rice","serving":"1 plate","kcal":650,"p":22,"c":105,"f":14},{"id":15,"ago":4,"meal":"Breakfast","qty":1,"name":"Eggs ×2","serving":"2 eggs","kcal":160,"p":13,"c":1,"f":11},{"id":16,"ago":4,"meal":"Lunch","qty":1,"name":"Paneer roti","serving":"1 plate","kcal":700,"p":34,"c":null,"f":null},{"id":17,"ago":4,"meal":"Lunch","qty":1,"name":"Curd","serving":"1 bowl","kcal":100,"p":6,"c":null,"f":null},{"id":18,"ago":4,"meal":"Dinner","qty":1,"name":"Dal rice","serving":"1 plate","kcal":650,"p":22,"c":105,"f":14}], view: 'weight', weight: 69.3, previous: 69.5, draft: '69.3', error: '' };
+
+  renderVals() {
+    const s = this.state;
+    /* homeVals */ const day = s.day, mine = s.entries.filter((e) => (e.ago || 0) === day);
+    const total = (key) => mine.reduce((t, e) => t + (e[key] || 0) * e.qty, 0);
+    const eaten = (key) => (!mine.length ? '0' : Math.round(total(key)) + (mine.some((e) => e[key] === null) ? ' +' : ''));
+    const grams = (k) => Math.round(s.kcal * s.split[k] / 100 / (k === 'f' ? 9 : 4));
+    const macro = (k) => eaten(k) + ' / ' + grams(k) + ' g', bar = (k) => Math.min(100, Math.round(total(k) * 100 / (grams(k) || 1))) + '%';
+    const left = s.kcal - total('kcal');
+    const dates = ['Mon 28 Dec', 'Tue 29 Dec', 'Wed 30 Dec', 'Thu 31 Dec', 'Fri 1 Jan', 'Sat 2 Jan', 'Sun 3 Jan'];
+    const vol = (w) => w.exercises.reduce((t, e) => t + e.sets.reduce((a, [kg, reps]) => a + (Number(kg) || 0) * (Number(reps) || 0), 0), 0);
+    const lifts = {};
+    s.workouts.forEach((w) => { lifts[w.ago] = [w.name, vol(w).toLocaleString('en-US'), w.id]; });
+    const week = s.workouts.reduce((t, w) => t + vol(w), 0).toLocaleString('en-US'), count = s.workouts.length;
+    return {
+      first: !count, notFirst: !!count, canOpen: day !== 0 && !!lifts[day], noLink: !(day !== 0 && !!lifts[day]), openId: lifts[day] ? lifts[day][2] : '', hasRoutines: s.routines.length > 0, noRoutines: !s.routines.length,
+      dayTitle: (day === 0 ? 'Today, ' : '') + dates[4 - day],
+      lifted: day === 0 ? week : lifts[day] ? lifts[day][1] : '0',
+      liftedText: day === 0 ? 'lifted this week in ' + count + (count === 1 ? ' workout' : ' workouts') : lifts[day] ? 'lifted in ' + lifts[day][0] : day < 0 ? 'nothing logged yet' : 'no workout this day',
+      week: ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((letter, i) => ({ letter, label: dates[i], on: day === 4 - i, trained: lifts[4 - i] ? 'yes' : 'no', pick: () => this.setState({ day: 4 - i }) })),
+      foodLabel: day === 0 ? 'Food today' : 'Food that day',
+      left: Math.abs(left).toLocaleString('en-US'), leftWord: left < 0 ? 'cal over' : 'cal left',
+      protein: macro('p'), proteinBar: bar('p'), carbs: macro('c'), carbsBar: bar('c'), fat: macro('f'), fatBar: bar('f'),
+      isStart: s.view === 'start', isWeight: s.view === 'weight', isHome: s.view === 'home',
+      weight: s.weight ?? '—', trend: s.weight != null && s.previous != null && s.weight < s.previous ? '↓' : s.weight != null && s.previous != null && s.weight > s.previous ? '↑' : '',
+      draft: s.draft, error: s.error,
+      openStart: () => this.setState({ view: 'start' }),
+      openWeight: () => this.setState({ view: 'weight', draft: String(s.weight ?? ''), error: '' }),
+      close: () => this.setState({ view: 'home' }),
+      type: (e) => this.setState({ draft: e.target.value, error: '' }),
+      save: () => {
+        const kg = Number(s.draft);
+        if (!(kg > 0)) return this.setState({ error: 'Enter your weight as a number.' });
+        this.setState({ view: 'home', weight: kg, previous: s.weight });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

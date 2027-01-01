@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Past workout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Doto:wght@700&display=swap"><style>body{margin:0}
+a{color:#f7f5fa}
+button[data-trained="yes"]{background:#ffbe55;color:#201400;border:0}
+button[data-trained="no"]{background:rgba(255,255,255,.07);color:#c4c0ce;border:1px solid rgba(255,255,255,.16)}
+button[data-trained][aria-pressed="true"]{outline:2px solid #f7f5fa;outline-offset:2px}
+h1,h2{font-weight:500;letter-spacing:-.025em}
+button,input{font-family:inherit}
+*{scrollbar-width:none}
+[style*="background:#ffbe55"],[style*="background: rgb(255, 190, 85)"]{color:#201400!important}
+[style*="background:#c62828"],[style*="background: rgb(198, 40, 40)"]{color:#fff!important}
+input::placeholder{color:#c4c0ce}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffbe55;outline-offset:2px}
+button,a{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+button:active{transform:scale(0.97)}
+@media (prefers-reduced-motion:reduce){button,a{transition:none}button:active{transform:none}}</style></helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(360px circle at 5% 0%,rgba(138,82,20,.55),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(59,47,122,.55),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(109,36,56,.45),transparent 70%),#0e0d13;color:#f7f5fa;font-family:'Geist',sans-serif;color-scheme:dark;display:flex;flex-direction:column">
+<div style="height:28px;flex:none"></div>
+<div style="flex:1;min-height:0;background:radial-gradient(360px circle at 5% 0%,rgba(138,82,20,.55),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(59,47,122,.55),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(109,36,56,.45),transparent 70%),#0e0d13;border-radius:32px 32px 0 0;display:flex;flex-direction:column">
+  <div style="padding:8px 14px 12px;border-bottom:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:8px">
+    <div style="width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.32);align-self:center"></div>
+    <div style="display:flex;align-items:center;gap:10px"><a href="WorkoutsAmDk.dc.html" data-back="yes" aria-label="Close" style="display:block;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.11);color:#f7f5fa;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto"><path d="M6 9.5l6 6 6-6"></path></svg></a><h1 style="margin:0;font-size:19px">{{ name }}</h1></div>
+    <div style="color:#c4c0ce;font-size:14px">{{ summary }}</div>
+  </div>
+  <div style="flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:22px">
+    <sc-for list="{{ exercises }}" as="ex" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:8px">
+      <h2 style="margin:0;font-size:16px;color:#ffbe55">{{ ex.name }}</h2>
+      <div style="display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;color:#c4c0ce;font-size:12px;text-align:center"><span>Set</span><span>kg</span><span>Reps</span><span></span></div>
+      <sc-for list="{{ ex.sets }}" as="set" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;text-align:center">
+        <span>{{ set.n }}</span>
+        <input aria-label="Weight in kg" inputmode="decimal" value="{{ set.kg }}" onChange="{{ set.setKg }}" style="font:inherit;font-size:16px;color:#f7f5fa;background:rgba(255,255,255,.11);border:0;border-radius:14px;min-height:44px;width:100%;box-sizing:border-box;text-align:center">
+        <input aria-label="Reps" inputmode="numeric" value="{{ set.reps }}" onChange="{{ set.setReps }}" style="font:inherit;font-size:16px;color:#f7f5fa;background:rgba(255,255,255,.11);border:0;border-radius:14px;min-height:44px;width:100%;box-sizing:border-box;text-align:center">
+        <button onClick="{{ set.remove }}" aria-label="Delete set" style="font:inherit;color:#c4c0ce;border:0;background:none;width:44px;min-height:44px;font-size:22px;cursor:pointer">×</button>
+      </div></sc-for>
+    </div></sc-for>
+    <sc-if value="{{ found }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ask }}" style="font:inherit;color:#f7f5fa;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.11);color:#ff9d94;flex:none">Delete workout</button></sc-if>
+    <sc-if value="{{ missing }}" hint-placeholder-val="{{ false }}"><div style="color:#c4c0ce;line-height:1.5;text-align:center;padding:40px 10px">Workout deleted.</div></sc-if>
+  </div>
+  <sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 14px;background:rgba(255,255,255,.11);display:flex;justify-content:space-between;align-items:center"><span role="status">Set removed</span><button onClick="{{ undoRemove }}" style="font:inherit;color:#f7f5fa;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.11);padding:0 16px;background:rgba(255,255,255,.11)">Undo</button></div></sc-if>
+</div>
+<sc-if value="{{ confirming }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.6);z-index:4">
+<div style="background:radial-gradient(360px circle at 5% 0%,rgba(138,82,20,.55),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(59,47,122,.55),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(109,36,56,.45),transparent 70%),#0e0d13;border-radius:32px 32px 0 0;padding:8px 14px 24px;display:flex;flex-direction:column;gap:12px">
+  <div style="width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.32);align-self:center"></div>
+  <h2 style="margin:4px 0;font-size:19px">Delete this workout?</h2>
+  <div style="color:#c4c0ce;line-height:1.5">Its sets leave your totals and records. This cannot be undone.</div><button onClick="{{ wipe }}" style="font:inherit;color:#f7f5fa;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:#c62828">Delete workout</button><button onClick="{{ keep }}" style="font:inherit;color:#f7f5fa;border:0;border-radius:22px;min-height:48px;cursor:pointer;background:rgba(255,255,255,.11)">Cancel</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { open: 'w2', confirming: false, undo: null, deleted: false, workouts: [{"id":"w1","ago":0,"name":"Upper (Arms)","minutes":48,"exercises":[{"name":"Shoulder Press (Dumbbell)","sets":[[20,10],[20,10],[20,10]]},{"name":"Triceps Pushdown","sets":[[25,12],[25,12],[25,12]]},{"name":"Bicep Curl (Barbell)","sets":[[30,10],[30,10],[30,10]]},{"name":"Chest Fly (Machine)","sets":[[40,12],[40,12],[40,12],[41,10]]}]},{"id":"w2","ago":2,"name":"Upper (Back)","minutes":52,"exercises":[{"name":"Lateral Raise (Machine)","sets":[[10,15],[10,15],[10,15],[11,12]]},{"name":"Pull Up (Weighted)","sets":[[10,8],[10,8],[10,8]]},{"name":"Triceps Extension (Cable)","sets":[[30,12],[30,12],[30,12]]},{"name":"Hammer Curl (Dumbbell)","sets":[[18,12],[18,12],[18,12]]},{"name":"Lat Pulldown","sets":[[55,10],[55,10],[55,10]]}]},{"id":"w3","ago":4,"name":"Upper (Chest)","minutes":45,"exercises":[{"name":"Bench Press (Barbell)","sets":[[60,5],[55,8],[55,8]]},{"name":"Incline Press (Dumbbell)","sets":[[24,10],[24,10],[24,10],[11,10]]},{"name":"Chest Fly (Machine)","sets":[[40,12],[40,12],[40,12]]},{"name":"Triceps Pushdown","sets":[[25,10],[25,10]]}]}] };
+  renderVals() {
+    const s = this.state;
+    const vol = (w) => w.exercises.reduce((t, e) => t + e.sets.reduce((a, [kg, reps]) => a + (Number(kg) || 0) * (Number(reps) || 0), 0), 0);
+    const date = (ago) => ['Fri 1 Jan', 'Thu 31 Dec', 'Wed 30 Dec', 'Tue 29 Dec', 'Mon 28 Dec'][ago];
+    const w = s.workouts.find((x) => x.id === s.open);
+    const put = (i, sets, more) => this.setState({ ...more, workouts: s.workouts.map((x) => x !== w ? x : { ...w, exercises: w.exercises.map((e, a) => a !== i ? e : { ...e, sets }) }) });
+    return {
+      found: !!w, missing: !w, name: w ? w.name : 'Past workout',
+      summary: w ? date(w.ago) + ' · ' + w.minutes + ' min · ' + vol(w).toLocaleString('en-US') + ' kg' : '',
+      exercises: w ? w.exercises.map((e, i) => ({ name: e.name, sets: e.sets.map(([kg, reps], j) => {
+        const change = (pair) => put(i, e.sets.map((x, b) => b === j ? pair : x), { undo: null });
+        return { n: j + 1, kg, reps, setKg: (ev) => change([ev.target.value, reps]), setReps: (ev) => change([kg, ev.target.value]),
+          remove: () => put(i, e.sets.filter((_, b) => b !== j), { undo: { i, j, set: [kg, reps] } }) };
+      }) })) : [],
+      canUndo: !!s.undo && !!w,
+      undoRemove: () => { const { i, j, set } = s.undo, list = w.exercises[i].sets; put(i, [...list.slice(0, j), set, ...list.slice(j)], { undo: null }); },
+      confirming: s.confirming, ask: () => this.setState({ confirming: true }), keep: () => this.setState({ confirming: false }),
+      wipe: () => this.setState({ confirming: false, deleted: true, workouts: s.workouts.filter((x) => x.id !== s.open) }),
+    };
+  }
+}
+</script>
+</body>
+</html>

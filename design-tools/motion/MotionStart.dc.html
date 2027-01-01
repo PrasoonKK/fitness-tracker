@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Start workout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Doto:wght@700&display=swap"><style>body{margin:0}
+button{font-family:inherit;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+button:active{transform:scale(0.97)}
+input:focus-visible,button:focus-visible{outline:3px solid #cbe4a8;outline-offset:2px}
+@keyframes focusA{from{opacity:0;filter:blur(10px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}@keyframes focusB{from{opacity:0;filter:blur(10px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes popA{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:none}}@keyframes popB{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:none}}
+@keyframes rollA{from{transform:translateY(0)}to{transform:translateY(var(--to))}}@keyframes rollB{from{transform:translateY(0)}to{transform:translateY(var(--to))}}
+@keyframes growXA{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes growXB{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growYA{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes growYB{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important;transition-delay:0ms!important}}</style></helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(360px circle at 5% 0%,rgba(63,115,80,.55),transparent 70%),radial-gradient(320px circle at 105% 45%,rgba(31,90,74,.55),transparent 70%),radial-gradient(360px circle at 0% 95%,rgba(86,112,58,.45),transparent 70%),#0b1b13;color:#f1f7ee;font-family:'Geist',sans-serif;color-scheme:dark">
+
+<div style="position:absolute;inset:0;padding:24px 16px;transform:scale({{ backScale }});opacity:{{ backOpacity }};transition:transform 420ms cubic-bezier(0.32,0.72,0,1),opacity 420ms cubic-bezier(0.32,0.72,0,1)">
+  <div style="font-size:14px;color:#b7c9b9">Today, Fri 1 Jan</div>
+  <div style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:80px;margin-top:20px">12,400</div>
+  <p style="margin:4px 0;font-size:14px;color:#b7c9b9">lifted this week in 3 workouts</p>
+  <div style="background:rgba(255,255,255,.07);border:1px solid rgba(235,255,230,.16);border-radius:28px;box-sizing:border-box;padding:16px;position:absolute;left:16px;right:16px;top:596px;height:224px"><div style="font-size:13px;color:#b7c9b9">Food today</div><div style="font-weight:300;letter-spacing:-.045em;line-height:1;font-size:40px;margin-top:8px">1,010</div></div>
+</div>
+<button onClick="{{ open }}" style="font:inherit;font-weight:600;font-size:16px;border:0;cursor:pointer;min-height:56px;border-radius:28px;background:#cbe4a8;color:#142414;position:absolute;left:16px;right:16px;top:516px;height:56px">Start workout</button>
+<div style="position:absolute;inset:0;background:#16291e;clip-path:{{ clip }};opacity:{{ opacity }};visibility:{{ vis }};transition:{{ move }};box-sizing:border-box;padding:56px 16px 16px;display:flex;flex-direction:column;gap:8px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;font-size:32px;font-weight:400;letter-spacing:-.03em">Start workout</h2><button onClick="{{ close }}" style="font-size:14px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(255,255,255,.07);color:#f1f7ee;cursor:pointer">Close</button></div>
+  <sc-for list="{{ rows }}" as="row" hint-placeholder-count="4"><div style="min-height:64px;display:flex;align-items:center;padding:0 20px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(235,255,230,.16);opacity:{{ row.opacity }};transform:translateY({{ row.y }});filter:blur({{ row.blur }});transition:opacity 260ms cubic-bezier(0.23,1,0.32,1) {{ row.delay }},transform 260ms cubic-bezier(0.23,1,0.32,1) {{ row.delay }},filter 260ms cubic-bezier(0.23,1,0.32,1) {{ row.delay }}">{{ row.name }}</div></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { open: false };
+  renderVals() {
+    const o = this.state.open;
+    return {
+      open: () => this.setState({ open: true }), close: () => this.setState({ open: false }),
+      clip: o ? 'inset(28px 0px 0px 0px round 32px)' : 'inset(516px 16px 272px 16px round 28px)',
+      opacity: o ? 1 : 0, vis: o ? 'visible' : 'hidden', backScale: o ? 0.95 : 1, backOpacity: o ? 0.4 : 1,
+      move: o ? 'clip-path 420ms cubic-bezier(0.32,0.72,0,1),opacity 100ms ease,visibility 0s' : 'clip-path 280ms cubic-bezier(0.32,0.72,0,1),opacity 120ms ease 160ms,visibility 0s 280ms',
+      rows: ["Empty workout","Upper (Arms)","Upper (Back)","Upper (Chest)"].map((name, i) => ({ name, opacity: o ? 1 : 0, y: o ? '0px' : '14px', blur: o ? '0px' : '8px', delay: o ? (140 + i * 50) + 'ms' : '0ms' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

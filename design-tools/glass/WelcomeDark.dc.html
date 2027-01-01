@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome, dark</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"><style>body{margin:0}
+h1,h2,p{text-wrap:balance}
+.press{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.press:active{transform:scale(0.97)}
+.welcome{transition:transform 450ms cubic-bezier(0.32,0.72,0,1),opacity 450ms ease,visibility 450ms}
+button:focus-visible,a:focus-visible{outline:3px solid #ffbe55;outline-offset:3px}
+::selection{background:#ffbe55;color:#201400}
+@media (prefers-reduced-motion:reduce){.press,.knob{transition:none!important}.press:active{transform:none}.welcome{transform:none!important;transition:opacity 250ms ease,visibility 250ms}}</style></helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;font-family:'Outfit',sans-serif;color-scheme:dark">
+<div style="position:relative;width:390px;height:844px;overflow:hidden;color:#f7f5fa">
+<div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;background:#0e0d13">
+  <div style="position:absolute;left:-90px;top:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#8a5214 0%,#8a521400 70%)"></div><div style="position:absolute;left:160px;top:250px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#3b2f7a 0%,#3b2f7a00 70%)"></div><div style="position:absolute;left:-110px;top:520px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#6d2438 0%,#6d243800 70%)"></div>
+  <svg width="360" height="360" viewBox="0 0 360 360" style="position:absolute;right:-150px;top:-90px;opacity:0.55;filter:blur(1.5px)">
+    <circle cx="180" cy="180" r="178" fill="#2b2933"/><circle cx="180" cy="180" r="170" fill="none" stroke="#ffbe55" stroke-width="5"/>
+    <circle cx="180" cy="180" r="138" fill="#1b1a22"/><circle cx="180" cy="180" r="62" fill="#383541"/><circle cx="180" cy="180" r="34" fill="#a9a5b4"/><circle cx="180" cy="180" r="16" fill="#0b0a0f"/>
+  </svg>
+</div>
+<main style="position:absolute;inset:0;box-sizing:border-box;padding:24px 16px 104px;display:flex;flex-direction:column;gap:8px">
+  <header style="flex:none;padding:0 4px 8px">
+    <h1 style="margin:0;font-size:14px;font-weight:600;color:#c4c0ce">Today, Fri 1 Jan</h1>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-top:24px"><span style="font-weight:600;letter-spacing:-.02em;line-height:1;font-size:72px">12,400</span><span style="font-weight:600;letter-spacing:-.02em;line-height:1;font-size:24px">kg</span></div>
+    <p style="margin:4px 0 16px;font-size:14px;color:#c4c0ce">lifted this week in 3 workouts</p>
+    <div role="img" aria-label="Trained Monday, Wednesday and Friday" style="display:flex;justify-content:space-between"><span style="width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#ffbe55;color:#201400">M</span><span style="width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#c4c0ce">T</span><span style="width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#ffbe55;color:#201400">W</span><span style="width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#c4c0ce">T</span><span style="width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#ffbe55;color:#201400">F</span><span style="width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#c4c0ce">S</span><span style="width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#c4c0ce">S</span></div>
+  </header>
+  <button class="press" style="flex:none;font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;min-height:56px;border-radius:28px;background:#ffbe55;color:#201400;box-shadow:0 8px 24px rgba(10,20,14,.22)">Start workout</button>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:8px">
+    <section style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:28px;box-shadow:0 8px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);box-sizing:border-box;padding:16px;grid-column:1 / -1">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div><div style="font-size:13px;font-weight:600;color:#c4c0ce">Food today</div><div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><span style="font-weight:600;letter-spacing:-.02em;line-height:1;font-size:36px">1,010</span><span style="font-size:13px;color:#c4c0ce">cal left</span></div></div>
+        <button class="press" style="font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f7f5fa">+ Add food</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-top:8px"><div><div style="font-size:12px;color:#c4c0ce">Protein</div><div style="font-size:14px;font-weight:700;margin:2px 0 8px">51 / 130 g</div><div style="height:6px;border-radius:3px;background:rgba(255,255,255,.16)"><div style="width:39%;height:6px;border-radius:3px;background:#ffbe55"></div></div></div><div><div style="font-size:12px;color:#c4c0ce">Carbs</div><div style="font-size:14px;font-weight:700;margin:2px 0 8px">96 g</div><div style="height:6px;border-radius:3px;background:rgba(255,255,255,.16)"></div></div><div><div style="font-size:12px;color:#c4c0ce">Fat</div><div style="font-size:14px;font-weight:700;margin:2px 0 8px">40 g</div><div style="height:6px;border-radius:3px;background:rgba(255,255,255,.16)"></div></div></div>
+    </section>
+    <section style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:28px;box-shadow:0 8px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);box-sizing:border-box;padding:16px;grid-row:span 2;display:flex;flex-direction:column;min-height:0">
+      <div style="font-size:13px;font-weight:600;color:#c4c0ce">Volume</div><div style="font-size:12px;color:#c4c0ce">last 6 weeks</div>
+      <div role="img" aria-label="Weekly volume rising over six weeks" style="flex:1;min-height:0;display:flex;align-items:flex-end;gap:6px;margin-top:12px"><div style="flex:1;height:66%;border-radius:8px;background:rgba(255,255,255,.16)"></div><div style="flex:1;height:77%;border-radius:8px;background:rgba(255,255,255,.16)"></div><div style="flex:1;height:71%;border-radius:8px;background:rgba(255,255,255,.16)"></div><div style="flex:1;height:89%;border-radius:8px;background:rgba(255,255,255,.16)"></div><div style="flex:1;height:83%;border-radius:8px;background:rgba(255,255,255,.16)"></div><div style="flex:1;height:100%;border-radius:8px;background:#ffbe55"></div></div>
+    </section>
+    <section style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:28px;box-shadow:0 8px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);box-sizing:border-box;padding:16px;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0"><div style="font-size:13px;font-weight:600;color:#c4c0ce">Latest record ›</div><div><div style="font-weight:600;letter-spacing:-.02em;line-height:1;font-size:30px">60 kg</div><div style="font-size:12px;color:#c4c0ce;margin-top:2px">Bench press</div></div></section>
+    <section style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:28px;box-shadow:0 8px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);box-sizing:border-box;padding:16px;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0"><div style="font-size:13px;font-weight:600;color:#c4c0ce">Body weight</div><div><div style="font-weight:600;letter-spacing:-.02em;line-height:1;font-size:30px">69.3 kg</div><div style="font-size:12px;color:#c4c0ce;margin-top:2px">Down 0.2 kg</div></div></section>
+  </div>
+</main>
+<nav aria-label="Pages" style="position:absolute;left:24px;right:24px;bottom:16px;height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:36px;background:rgba(19,17,29,.86);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(10,8,20,.32);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)"><a class="press" href="#" aria-label="Home" aria-current="page" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f5f4f0;color:#14121c;box-shadow:0 0 0 2px ${c.navLine},0 0 0 4px ${c.ring}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a><a class="press" href="#" aria-label="Workouts" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c3c2ce"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></a><a class="press" href="#" aria-label="Calories" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c3c2ce"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 3 3 4 2-2 2-6 1-9z"/></svg></a><a class="press" href="#" aria-label="Analytics" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c3c2ce"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></a><a class="press" href="#" aria-label="Profile" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c3c2ce"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6"/></svg></a></nav>
+</div>
+<div class="welcome" style="position:absolute;inset:0;color:#f7f5fa;transform:{{ lift }};opacity:{{ fade }};visibility:{{ shown }}">
+<div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;background:#0e0d13">
+  <div style="position:absolute;left:-90px;top:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#8a5214 0%,#8a521400 70%)"></div><div style="position:absolute;left:160px;top:250px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#3b2f7a 0%,#3b2f7a00 70%)"></div><div style="position:absolute;left:-110px;top:520px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#6d2438 0%,#6d243800 70%)"></div>
+  <svg width="360" height="360" viewBox="0 0 360 360" style="position:absolute;right:-150px;top:-90px;opacity:0;filter:blur(1.5px)">
+    <circle cx="180" cy="180" r="178" fill="#2b2933"/><circle cx="180" cy="180" r="170" fill="none" stroke="#ffbe55" stroke-width="5"/>
+    <circle cx="180" cy="180" r="138" fill="#1b1a22"/><circle cx="180" cy="180" r="62" fill="#383541"/><circle cx="180" cy="180" r="34" fill="#a9a5b4"/><circle cx="180" cy="180" r="16" fill="#0b0a0f"/>
+  </svg>
+</div>
+<svg width="320" height="320" viewBox="0 0 320 320" aria-hidden="true" style="position:absolute;left:35px;top:56px;filter:drop-shadow(0 24px 32px rgba(10,8,20,.35))">
+  <circle cx="160" cy="160" r="156" fill="#2b2933"/><circle cx="160" cy="160" r="148" fill="none" stroke="#ffbe55" stroke-width="6"/><circle cx="160" cy="160" r="120" fill="#1b1a22"/><circle cx="160" cy="160" r="54" fill="#383541"/><circle cx="160" cy="160" r="30" fill="#c2bfcb"/><circle cx="160" cy="160" r="14" fill="#0b0a0f"/>
+</svg>
+<div style="position:absolute;left:16px;right:16px;bottom:16px;box-sizing:border-box;padding:32px 16px 16px;border-radius:36px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4)">
+  <h2 style="margin:0 8px;font-weight:600;letter-spacing:-.02em;line-height:1;font-size:48px;line-height:1.05">Ready when you are.</h2>
+  <p style="margin:16px 8px 32px;font-size:15px;line-height:1.5;color:#c4c0ce">No account needed.</p>
+  <div style="position:relative;height:72px;border-radius:36px;background:#13111d">
+    <span aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:32px;font-weight:700;font-size:15px;color:#f7f5fa;opacity:{{ hint }}">Swipe to get started</span>
+    <button class="knob" aria-label="Get started" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onClick="{{ tap }}" style="position:absolute;left:8px;top:8px;width:56px;height:56px;border-radius:50%;border:0;padding:0;cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;background:#ffbe55;color:#201400;transform:{{ knob }};transition:{{ ease }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { x: 0, dragging: false, done: false };
+  renderVals() {
+    const s = this.state, max = 254;
+    return {
+      knob: 'translateX(' + s.x + 'px)',
+      ease: s.dragging ? 'none' : 'transform 220ms cubic-bezier(0.23,1,0.32,1)',
+      hint: Math.max(0, 1 - s.x / 120),
+      lift: s.done ? 'translateY(-100%)' : 'translateY(0)',
+      fade: s.done ? 0 : 1,
+      shown: s.done ? 'hidden' : 'visible',
+      down: (e) => {
+        // Measured against the knob itself, so a zoomed canvas does not change the travel.
+        this.scale = e.currentTarget.getBoundingClientRect().width / 56 || 1;
+        this.start = e.clientX;
+        this.moved = false;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        this.setState({ dragging: true });
+      },
+      move: (e) => {
+        if (!this.state.dragging) return;
+        const x = Math.min(max, Math.max(0, (e.clientX - this.start) / this.scale));
+        if (x > 4) this.moved = true;
+        this.setState({ x });
+      },
+      up: () => {
+        const done = this.state.x > max * 0.7;
+        this.setState({ dragging: false, x: done ? max : 0, done });
+      },
+      // A tap or the keyboard also starts, for anyone who cannot swipe.
+      tap: () => { if (!this.moved) this.setState({ x: max, done: true }); this.moved = false; },
+    };
+  }
+}
+</script>
+</body>
+</html>
