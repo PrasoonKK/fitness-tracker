@@ -44,6 +44,11 @@ label input { color: var(--ink); }
 .app { position: relative; height: 100%; max-width: 430px; margin: 0 auto; overflow: hidden; display: flex; flex-direction: column; }
 .page { position: relative; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: calc(24px + env(safe-area-inset-top)) 16px 16px; display: flex; flex-direction: column; gap: 10px; }
 .page > *, .body > * { flex-shrink: 0; }
+/* Installed on a phone the app runs under the clock and battery: fill the whole screen and blur what scrolls behind them. */
+@media (display-mode: standalone) { html, body, #root { height: 100vh; } }
+.app::before { content: ""; position: absolute; inset: 0 0 auto; height: env(safe-area-inset-top); z-index: 2; pointer-events: none; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+/* iPhone keeps the clock white, so bright themes need shade behind it */
+:root[data-theme$="bright"] .app::before { background: rgba(0,0,0,.45); }
 .title { font-size: 30px; font-weight: 400; }
 .section { font-size: 14px; color: var(--mut); margin-top: 6px; }
 .mut { color: var(--mut); }
