@@ -1,21 +1,19 @@
 import { useRef, useState } from 'react';
-import { useData } from '../store';
 import { Icon } from '../ui';
 
-export function Welcome() {
-  const [data, update] = useData();
+/** Shown each time the app starts; coming back to an app left open does not start it again. */
+export function Welcome({ onStart }: { onStart: () => void }) {
   const [x, setX] = useState(0);
   const [done, setDone] = useState(false);
-  const [hidden, setHidden] = useState(data.settings.welcomed);
+  const [hidden, setHidden] = useState(false);
   const drag = useRef<{ from: number; max: number; moved: boolean } | null>(null);
 
-  // Shown on the first opening, and again only if all data is replaced by a fresh start.
-  if (data.settings.welcomed && (hidden || !done)) return null;
+  if (hidden) return null;
   const go = () => {
     if (done) return;
     setDone(true);
     // Home mounts now, underneath, so its entrance is seen as the welcome lifts.
-    update((d) => ({ ...d, settings: { ...d.settings, welcomed: true } }));
+    onStart();
     setTimeout(() => setHidden(true), 480);
   };
 

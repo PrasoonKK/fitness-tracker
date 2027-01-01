@@ -22,7 +22,7 @@ const valid = obj({
   workouts: list(obj({ id: str, name: str, date, startedAt: num, finishedAt: maybe(num), updatedAt: num,
     exercises: list(obj({ exerciseId: str, sets: list(obj({ kg: maybe(num), reps: maybe(num), done: bool })) })) })),
   weights: list(obj({ id: str, date, kg: num, updatedAt: num })),
-  settings: obj({ kcal: num, split: obj({ c: num, p: num, f: num }), rest: num, colour: oneOf('green', 'amber'), mode: oneOf('dark', 'bright'), welcomed: bool }),
+  settings: obj({ kcal: num, split: obj({ c: num, p: num, f: num }), rest: num, colour: oneOf('green', 'amber'), mode: oneOf('dark', 'bright') }),
 });
 
 /** Throws when the text is not a backup made by this app. */

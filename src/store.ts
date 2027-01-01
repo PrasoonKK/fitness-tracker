@@ -20,7 +20,7 @@ const starters = (): Exercise[] => STARTERS.map(([name, muscle], i) => ({ id: 'e
 
 export const empty = (): Data => ({
   foods: [], entries: [], exercises: starters(), routines: [], workouts: [], weights: [],
-  settings: { kcal: 2200, split: { c: 50, p: 25, f: 25 }, rest: 90, colour: 'green', mode: 'dark', welcomed: false },
+  settings: { kcal: 2200, split: { c: 50, p: 25, f: 25 }, rest: 90, colour: 'green', mode: 'dark' },
 });
 
 /** True when saved data could not be read. The unreadable text is kept under a second key. */

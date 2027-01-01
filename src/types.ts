@@ -12,6 +12,6 @@ export type Routine = { id: string; name: string; exercises: { exerciseId: strin
 export type SetRow = { kg: number | null; reps: number | null; done: boolean };
 export type Workout = { id: string; name: string; date: string; startedAt: number; finishedAt: number | null; exercises: { exerciseId: string; sets: SetRow[] }[]; updatedAt: number };
 export type Weight = { id: string; date: string; kg: number; updatedAt: number };
-export type Settings = { kcal: number; split: Record<MacroKey, number>; rest: number; colour: 'green' | 'amber'; mode: 'dark' | 'bright'; welcomed: boolean };
+export type Settings = { kcal: number; split: Record<MacroKey, number>; rest: number; colour: 'green' | 'amber'; mode: 'dark' | 'bright' };
 
 export type Data = { foods: Food[]; entries: Entry[]; exercises: Exercise[]; routines: Routine[]; workouts: Workout[]; weights: Weight[]; settings: Settings };

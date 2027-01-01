@@ -119,7 +119,7 @@ export function Profile() {
           <h2>Replace your data?</h2>
           <div className="note">This backup has {incoming.workouts.length} workouts and {incoming.entries.length} food entries. It replaces everything on this phone.</div>
           <button onClick={() => download(data)}>Export what is here first</button>
-          <button className="danger-fill" onClick={() => { update(() => ({ ...incoming, settings: { ...incoming.settings, welcomed: true } })); close(); setNotice('Backup imported.'); }}>Replace</button>
+          <button className="danger-fill" onClick={() => { update(() => incoming); close(); setNotice('Backup imported.'); }}>Replace</button>
           <button onClick={close}>Cancel</button>
         </Popup>
       )}
@@ -129,7 +129,7 @@ export function Profile() {
           <div className="note">This removes every workout, food, exercise and weight entry. It cannot be undone.</div>
           <button onClick={() => download(data)}>Export a backup first</button>
           <button className="danger-fill" onClick={() => {
-            update((d) => ({ ...empty(), settings: { ...empty().settings, colour: d.settings.colour, mode: d.settings.mode, welcomed: true } }));
+            update((d) => ({ ...empty(), settings: { ...empty().settings, colour: d.settings.colour, mode: d.settings.mode } }));
             close(); setNotice('All data deleted.');
           }}>Delete everything</button>
           <button onClick={close}>Cancel</button>

@@ -79,7 +79,7 @@ These are not on the board. "Proposed" is used unless you say otherwise.
 | 2 | What do "Explore" and the ••• menu inside a workout do? | Hide both until they have a job | Task 3 |
 | 3 | Discard workout? | Ask "Discard this workout?" first | Task 3 |
 | 4 | Where is the colour and brightness switch? The mockup has a header button. | Profile → Appearance | Task 2 |
-| 5 | When does Welcome show? | First opening only | Task 2 |
+| 5 | When does Welcome show? | Each time the app starts, not when returning to it | Task 2 |
 | 6 | What counts as a new record? | Heaviest weight yet for that exercise | Task 7 |
 | 7 | Where do you type or speak for AI logging? The new screens have no place for it. | Design before phase 4 | Phase 4 |
 

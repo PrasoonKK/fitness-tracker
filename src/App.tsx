@@ -61,8 +61,9 @@ export default function App() {
   const [calDate, setCalDate] = useState(today());
   const [restUntil, setRestUntil] = useState<number | null>(null);
   const [arriving, setArriving] = useState(true);
+  const [started, setStarted] = useState(false);
   const active = data.workouts.find((w) => w.finishedAt === null);
-  const { colour, mode, welcomed } = data.settings;
+  const { colour, mode } = data.settings;
 
   useEffect(() => {
     document.documentElement.dataset.theme = `${colour}-${mode}`;
@@ -71,10 +72,10 @@ export default function App() {
 
   // The opening animation plays once, not on every tab change.
   useEffect(() => {
-    if (!welcomed) return;
+    if (!started) return;
     const t = setTimeout(() => setArriving(false), 1600);
     return () => clearTimeout(t);
-  }, [welcomed]);
+  }, [started]);
 
   // A phone keeps the app open for days: move on to the new date when it is next looked at.
   const [day, setDay] = useState(today);
@@ -148,8 +149,8 @@ export default function App() {
         {failed && <div className="banner" role="alert">Not saved: this phone’s storage is full or blocked.</div>}
         {unreadable && <div className="banner" role="alert">Your saved data could not be read. A copy was kept; import a backup from Profile.</div>}
         {/* not mounted until the welcome is gone, so the opening animation is seen */}
-        {welcomed && <div key={tab + day} className={'page ' + (tab === 'home' ? 'home ' : '') + side}>{screens[tab]}</div>}
-        {!welcomed && <div className="page" />}
+        {started && <div key={tab + day} className={'page ' + (tab === 'home' ? 'home ' : '') + side}>{screens[tab]}</div>}
+        {!started && <div className="page" />}
         {active && !stack.length && <Running workout={active} onOpen={() => nav.open({ k: 'workout' })} />}
         {!stack.length && parked.map((p) => (
           <div key={p.key} className="draft">
@@ -164,7 +165,7 @@ export default function App() {
             <PageContext.Provider value={{ key: p.key, parked: parked.includes(p) }}>{sheet(p)}</PageContext.Provider>
           </div>
         ))}
-        <Welcome />
+        <Welcome onStart={() => setStarted(true)} />
       </div>
     </NavContext.Provider>
   );
