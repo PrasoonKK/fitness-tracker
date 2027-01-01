@@ -88,6 +88,7 @@ export function Profile() {
         </>
       )}
       <div role="status" className="note">{drive.text}</div>
+      <a className="note" href="./privacy.html" target="_blank" rel="noopener">Privacy</a>
 
       {view === 'weight' && <WeightPopup onClose={close} />}
       {view === 'kcal' && (
