@@ -1,6 +1,5 @@
-// Sync through the user's own Google Drive: one file in the app's hidden folder. There is no server of ours.
-// shortcut: without a server Google's access lasts about an hour, then the user taps to sign in again.
-// The planned Cloudflare helper removes that.
+// Sync through the user's own Google Drive: one file in the app's hidden folder. The data goes straight
+// between the phone and Drive; our small helper (helper/worker.js) only exchanges sign-in keys.
 import { useSyncExternalStore } from 'react';
 import { parseBackup, exportJson } from './backup';
 import { adopt, current, onEdit, withLibrary } from './store';
@@ -8,13 +7,15 @@ import { merge } from './merge';
 
 // Public by design: it only tells Google which app is asking.
 const CLIENT_ID = '995312762639-indjg1b8su4a498m8h09j2n2obaanj32.apps.googleusercontent.com';
+const HELPER = 'https://fitness-sync.prasoonkk-fitness.workers.dev/';
 const STATE = 'fitness.signin';
 const SESSION = 'fitness.google';
 const FILE = 'data.json';
 
 export type Status = { on: boolean; expired: boolean; text: string };
 
-const session = (): { token: string; expires: number } | null => {
+type Session = { token: string; expires: number; refresh?: string };
+const session = (): Session | null => {
   try { return JSON.parse(localStorage.getItem(SESSION) ?? 'null'); } catch { return null; }
 };
 
@@ -22,7 +23,7 @@ let status: Status = { on: false, expired: false, text: '' };
 const listeners = new Set<() => void>();
 function show(text: string) {
   const s = session();
-  status = { on: !!s, expired: !!s && s.expires <= Date.now(), text };
+  status = { on: !!s, expired: !!s && !s.refresh && s.expires <= Date.now(), text };
   listeners.forEach((f) => f());
 }
 const subscribe = (f: () => void) => (listeners.add(f), () => void listeners.delete(f));
@@ -33,7 +34,7 @@ export function signIn() {
   localStorage.setItem(STATE, state);
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
     client_id: CLIENT_ID, redirect_uri: location.origin + location.pathname,
-    response_type: 'token', scope: 'https://www.googleapis.com/auth/drive.appdata', state,
+    response_type: 'code', access_type: 'offline', prompt: 'consent', scope: 'https://www.googleapis.com/auth/drive.appdata', state,
   }));
 }
 
@@ -43,17 +44,27 @@ export function signOut() {
   show('');
 }
 
-/** What Google sent back in the address: a token, a reason it failed, or null when this is a normal start. */
-export function readReturn(hash: string, saved: string | null): { token: string; seconds: number } | { problem: string } | null {
-  const p = new URLSearchParams(hash.slice(1));
-  if (!p.has('access_token') && !p.has('error')) return null;
+/** What Google sent back in the address: a code, a reason it failed, or null when this is a normal start. */
+export function readReturn(search: string, saved: string | null): { code: string } | { problem: string } | null {
+  const p = new URLSearchParams(search);
+  if (!p.has('code') && !p.has('error')) return null;
   if (!saved) return { problem: 'Google came back to a different place than the one that asked.' };
   if (p.get('state') !== saved) return { problem: 'The reply did not match the request.' };
   if (p.has('error')) return { problem: 'Google said: ' + p.get('error') };
-  return { token: p.get('access_token')!, seconds: Number(p.get('expires_in')) || 3600 };
+  return { code: p.get('code')! };
 }
 
 class Expired extends Error {}
+
+const keep = (s: Session) => localStorage.setItem(SESSION, JSON.stringify(s));
+
+async function ask(body: { code: string } | { refresh: string }) {
+  const res = await fetch(HELPER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const got = await res.json();
+  if (got.error === 'invalid_grant') throw new Expired();
+  if (!res.ok) throw new Error('sign-in helper said ' + got.error);
+  return { token: got.access_token as string, expires: Date.now() + got.expires_in * 1000, refresh: got.refresh_token as string | undefined };
+}
 
 async function call(token: string, path: string, init: RequestInit = {}) {
   const res = await fetch('https://www.googleapis.com/' + path, { ...init, headers: { ...init.headers, Authorization: 'Bearer ' + token } });
@@ -82,21 +93,32 @@ async function round(token: string) {
 let running = false;
 let again = false;
 
+const SIGN_IN = 'Saved on this phone. Sign in again to sync.';
+
 export async function sync(): Promise<void> {
-  const s = session();
+  let s = session();
   if (!s) return;
-  if (s.expires <= Date.now()) return show('Saved on this phone. Sign in again to sync.');
+  const stale = s.expires <= Date.now() + 60_000;
+  if (stale && !s.refresh) return show(SIGN_IN);
   if (running) { again = true; return; }
   running = true;
   show('Syncing…');
   try {
+    if (stale) {
+      s = { ...(await ask({ refresh: s.refresh! })), refresh: s.refresh };
+      if (!session()) return; // turned off meanwhile
+      keep(s);
+    }
     await round(s.token);
     if (session()) show('Synced at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
   } catch (e) {
     if (!session()) return;
     if (e instanceof Expired) {
-      localStorage.setItem(SESSION, JSON.stringify({ ...s, expires: 0 }));
-      show('Saved on this phone. Sign in again to sync.');
+      // Drive refused a token: get a new one once. Google refused the renewal: only signing in helps.
+      const retry = !stale && !!s!.refresh;
+      keep({ token: '', expires: 0, refresh: retry ? s!.refresh : undefined });
+      if (retry) again = true;
+      show(retry ? 'Syncing…' : SIGN_IN);
     } else if (e instanceof TypeError) show('No connection. It will sync later.');
     else show(`Not synced: ${(e as Error).message}.`);
   } finally {
@@ -105,18 +127,28 @@ export async function sync(): Promise<void> {
   }
 }
 
+async function finishSignIn(code: string) {
+  show('Signing in…');
+  try {
+    keep(await ask({ code }));
+    await sync();
+  } catch (e) {
+    show('Sign-in did not finish. ' + (e instanceof TypeError ? 'No connection.' : (e as Error).message || 'Please try again.'));
+  }
+}
+
 /** Once at start: take in Google's reply, then keep syncing. */
 export function startSync() {
-  const back = readReturn(location.hash, localStorage.getItem(STATE));
+  const back = readReturn(location.search, localStorage.getItem(STATE));
   if (back) {
     localStorage.removeItem(STATE);
     history.replaceState(null, '', location.pathname);
-    if ('token' in back) localStorage.setItem(SESSION, JSON.stringify({ token: back.token, expires: Date.now() + back.seconds * 1000 }));
   }
   show(back && 'problem' in back ? 'Sign-in did not finish. ' + back.problem : '');
   let timer = 0;
   onEdit(() => { clearTimeout(timer); timer = window.setTimeout(() => void sync(), 3000); });
   document.addEventListener('visibilitychange', () => void sync());
   addEventListener('online', () => void sync());
-  void sync();
+  if (back && 'code' in back) void finishSignIn(back.code);
+  else void sync();
 }

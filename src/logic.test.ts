@@ -86,10 +86,10 @@ test('backup round trip; foreign or broken files are refused', () => {
 
 test('a Google sign-in reply is only accepted for our own request', () => {
   expect(readReturn('', 'a')).toBeNull();
-  expect(readReturn('#access_token=t&state=a', 'a')).toEqual({ token: 't', seconds: 3600 });
-  expect(readReturn('#access_token=t&state=b', 'a')).toHaveProperty('problem');
-  expect(readReturn('#access_token=t&state=a', null)).toHaveProperty('problem');
-  expect(readReturn('#error=access_denied&state=a', 'a')).toEqual({ problem: 'Google said: access_denied' });
+  expect(readReturn('?code=c&state=a', 'a')).toEqual({ code: 'c' });
+  expect(readReturn('?code=c&state=b', 'a')).toHaveProperty('problem');
+  expect(readReturn('?code=c&state=a', null)).toHaveProperty('problem');
+  expect(readReturn('?error=access_denied&state=a', 'a')).toEqual({ problem: 'Google said: access_denied' });
 });
 
 test('two devices combine without losing or reviving anything', () => {
