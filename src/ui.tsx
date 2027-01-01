@@ -64,15 +64,15 @@ export function TabBar({ tab, go }: { tab: Tab; go: (t: Tab) => void }) {
       {/* 12px padding each side and a 48px button leave (100% - 72px) of travel */}
       <span className={'spot ' + (n ? (n % 2 ? 'a' : 'b') : '')} style={{ left: `calc(12px + ${at / 4} * (100% - 72px))` }} />
       {TABS.map(([t, label]) => (
-        <button key={t} aria-label={label} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}><Icon name={t} /></button>
+        <button key={t} aria-label={label} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}><Icon name={t} /><span className="label" aria-hidden="true">{label}</span></button>
       ))}
     </nav>
   );
 }
 
 /** A full-height sheet. `title` sits beside the close arrow. */
-export function Sheet({ title, right, sub, children, foot, after, onClose }: {
-  title: string; right?: ReactNode; sub?: ReactNode; children: ReactNode; foot?: ReactNode; after?: ReactNode; onClose?: () => void;
+export function Sheet({ title, right, sub, children, foot, after, onClose, className = '' }: {
+  title: string; right?: ReactNode; sub?: ReactNode; children: ReactNode; foot?: ReactNode; after?: ReactNode; onClose?: () => void; className?: string;
 }) {
   const nav = useNav();
   const page = useContext(PageContext);
@@ -81,7 +81,7 @@ export function Sheet({ title, right, sub, children, foot, after, onClose }: {
   // a page with unsaved typing closes everything above the tabs, so its bar can be seen
   const close = () => { setClosing(true); setTimeout(onClose ?? (() => nav.close(drafts.has(page.key) ? 99 : 1)), 270); };
   return (
-    <div className={'layer' + (closing ? ' closing' : '')} role="dialog" aria-label={title}>
+    <div className={'layer ' + className + (closing ? ' closing' : '')} role="dialog" aria-label={title}>
       <div className="head">
         <div className="handle" />
         <div className="row">

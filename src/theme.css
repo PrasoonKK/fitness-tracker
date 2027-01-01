@@ -189,3 +189,64 @@ label input { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
 }
+
+/* laptop and tablet: the same screens, spread out. Below this size the wrappers vanish. */
+.dock, .cols, .col, .cards, .overview { display: contents; }
+.nav .label, .quick, .recent { display: none; }
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .app { max-width: none; padding-left: 248px; }
+  .dock { display: flex; flex-direction: column; gap: 10px; position: absolute; left: 16px; top: 16px; bottom: 16px; width: 216px; }
+  .nav { order: -1; flex: 1; height: auto; margin: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 24px 12px; }
+  .nav::before { content: "Fitness tracker"; color: #f1f7ee; font-weight: 500; letter-spacing: -.02em; padding: 0 12px 16px; }
+  .nav .spot { display: none; }
+  .nav button { width: auto; height: 52px; border-radius: 26px; justify-content: flex-start; gap: 12px; padding: 0 16px; }
+  .nav button[aria-current] { background: #f5f4f0; box-shadow: 0 0 0 2px var(--pill-line), 0 0 0 4px var(--ring); font-weight: 600; }
+  .nav .label { display: inline; }
+  .dock > .running, .dock > .draft { margin: 0; padding-left: 16px; padding-right: 16px; }
+  .dock > .draft { padding: 0; }
+
+  .page { padding: 40px max(40px, calc((100% - 1080px) / 2)); gap: 14px; }
+  .cols { display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: 20px; align-items: start; }
+  .cols.even { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .cols.cal > .col { grid-row: 1; grid-column: 1; }
+  .cols.cal > .aside { grid-column: 2; position: sticky; top: 0; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; align-items: start; }
+  .cards.three { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .quick { display: flex; }
+  .quick .chips { flex-wrap: nowrap; gap: 4px; }
+  .quick .chips button { flex: 1; padding-left: 0; padding-right: 0; }
+  .overview { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; align-items: stretch; }
+  .overview > .chips { grid-column: 1 / -1; }
+
+  /* home: the plate tucks into the top right corner, away from everything else */
+  .plate { --size: clamp(520px, 52vw, 820px); width: var(--size); height: var(--size); right: calc(var(--size) * -.24); top: calc(var(--size) * -.36); }
+  .home > header, .home > .cta { width: 440px; max-width: 100%; }
+  .home > header { padding-left: 0; }
+  .grid { flex: none; grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: auto auto; gap: 12px; margin-top: 10px; }
+  .grid > :nth-child(1), .grid > :nth-child(2) { grid-column: span 2 !important; grid-row: auto !important; }
+  .grid > .small-tile { min-height: 128px; }
+  .columns { min-height: 100px; }
+  .recent { display: flex; grid-column: span 2; }
+
+  /* sheets fill the space beside the menu, with their contents kept to a readable width */
+  .layer { left: 248px; animation-name: focusIn; animation-duration: 300ms; }
+  .layer.closing { animation: fade 200ms ease reverse both; }
+  .layer > .head, .layer > .body, .layer > .foot, .layer > .undo, .layer > .rest { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
+  .handle { display: none; }
+  .layer[aria-label='Workout saved'] { padding-left: max(16px, calc((100% - 520px) / 2)) !important; padding-right: max(16px, calc((100% - 520px) / 2)) !important; }
+  .welcome { left: 0; padding-left: max(16px, calc((100% - 420px) / 2)) !important; padding-right: max(16px, calc((100% - 420px) / 2)) !important; animation: none; }
+
+  .live > .head, .live > .body { max-width: 1120px; }
+  .live > .body { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-content: start; align-items: start; gap: 12px; }
+  .live .exercise { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 14px; }
+  .live > .body > .danger { grid-column: 1 / -1; }
+  .live:has(> .rest) > .head, .live:has(> .rest) > .body { max-width: none; padding-right: 320px; }
+  .live > .rest { position: absolute; right: 20px; top: 110px; width: 280px; flex-wrap: wrap; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 28px; }
+  .live > .rest .grow { flex-basis: 100%; text-align: center; }
+  .live > .rest b { display: block; font-size: 72px; margin: 8px 0; }
+
+  .veil { justify-content: center; align-items: center; }
+  .veil > .popup, .veil > .popup.grow-from { width: 440px; border-radius: 32px; animation: focusIn 240ms var(--out) both; }
+}

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { today, uid, useData } from '../store';
-import { addDays, dayMonth, dayTotals, finished, grams, macroText, monday, recordHistory, shortDate, totalVolume, weeklyVolume } from '../stats';
+import { addDays, dayMonth, dayTotals, finished, grams, macroText, monday, num, recordHistory, shortDate, totalVolume, volume, weeklyVolume } from '../stats';
 import { Popup, Roll, useNav } from '../ui';
 
 /** Log today's weight; one entry a day. Used on Home and Profile. */
@@ -129,6 +129,14 @@ export function Home() {
           <span className="small mut">Body weight</span>
           <span><span className="big" style={{ fontSize: 30, display: 'block' }}>{weight?.kg ?? '—'} kg {trend}</span><span className="small mut">Tap to log</span></span>
         </button>
+        <section className="stack recent">
+          {done.slice(-2).reverse().map((w) => (
+            <button key={w.id} className="tile" onClick={() => nav.open({ k: 'past', id: w.id })}>
+              <span>{w.name}<span className="mut small" style={{ display: 'block' }}>{shortDate(w.date)}</span></span>
+              <span className="mut">{num(volume(w))} kg ›</span>
+            </button>
+          ))}
+        </section>
       </div>
       {popup === 'start' && <Popup label="Start workout" from={from} onClose={() => setPopup(null)}>
         <h2>Start workout</h2>

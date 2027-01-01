@@ -14,6 +14,8 @@ export function Workouts() {
   return (
     <>
       <h1 className="title">Workout</h1>
+      <div className="cols">
+      <div className="col">
       <button className="tile" onClick={() => nav.start()}>+&nbsp;&nbsp;Start Empty Workout</button>
       <h2 className="section">Routines</h2>
       <button className="tile" onClick={() => nav.open({ k: 'routine' })}>New Routine</button>
@@ -22,6 +24,7 @@ export function Workouts() {
         My Routines ({data.routines.length})
       </button>
       {!data.routines.length && <div className="note">No routines yet. Make one, or start an empty workout.</div>}
+      <div className="cards">
       {open && data.routines.map((r) => (
         <div key={r.id} className="card stack">
           <div className="between"><strong style={{ fontWeight: 600 }}>{r.name}</strong><button className="plain mut" aria-label={'Edit ' + r.name} onClick={() => nav.open({ k: 'routine', id: r.id })}>•••</button></div>
@@ -29,6 +32,9 @@ export function Workouts() {
           <button className="primary cta" onClick={() => nav.start(r.id)}>Start Routine</button>
         </div>
       ))}
+      </div>
+      </div>
+      <div className="col">
       <h2 className="section">History</h2>
       {!history.length && <div className="note">Finished workouts show up here.</div>}
       {history.map((w) => (
@@ -37,6 +43,8 @@ export function Workouts() {
           <span className="mut">{num(volume(w))} kg ›</span>
         </button>
       ))}
+      </div>
+      </div>
     </>
   );
 }

@@ -30,6 +30,8 @@ export function Calories() {
         <h1 style={{ fontSize: 20 }}>{dayName}</h1>
         <button className="round" aria-label="Next day" onClick={() => nav.setCalDate(addDays(date, 1))}><Icon name="right" size={20} /></button>
       </div>
+      <div className="cols cal">
+      <div className="col aside">
       <div className="card">
         <div className="row" style={{ alignItems: 'baseline' }}><span className="big" style={{ fontSize: 48 }}>{num(Math.abs(Math.round(left)))}</span><span className="mut">{left < 0 ? 'calories over' : 'calories left'}</span></div>
         <div className="small mut" style={{ margin: '6px 0 12px' }}>Goal {num(data.settings.kcal)} − Food {num(Math.round(totals.kcal))}</div>
@@ -38,6 +40,9 @@ export function Calories() {
         ))}
         {MACROS.some(([, key]) => totals[key].missing) && <div className="small mut" style={{ marginTop: 6 }}>+ means some foods have no value</div>}
       </div>
+      <QuickAdd date={date} />
+      </div>
+      <div className="col">
       {!data.entries.length && <div className="note">Nothing logged yet. Tap + Add food under a meal to start.</div>}
       {MEALS.map((meal) => {
         const list = entries.filter((e) => e.meal === meal);
@@ -56,6 +61,8 @@ export function Calories() {
           </div>
         );
       })}
+      </div>
+      </div>
       {undoBar && <div style={{ position: 'sticky', bottom: 0, borderRadius: 24, overflow: 'hidden', background: 'var(--base)' }}>{undoBar}</div>}
       {entry && (
         <Popup label={entry.food.name} onClose={() => setEditing(null)}>
@@ -72,6 +79,29 @@ export function Calories() {
         </Popup>
       )}
     </>
+  );
+}
+
+/** Laptop only: add one of your foods without opening the full list. */
+function QuickAdd({ date }: { date: string }) {
+  const [data, update] = useData();
+  const nav = useNav();
+  const [meal, setMeal] = useState<Meal>(() => MEALS[[11, 16, 19].filter((h) => new Date().getHours() >= h).length] ?? MEALS[0]);
+  const [query, setQuery] = useState('');
+  const choices = data.foods.filter((f) => f.name.toLowerCase().includes(query.toLowerCase())).slice(0, 8);
+  return (
+    <div className="card stack quick">
+      <div className="between"><strong style={{ fontWeight: 600 }}>Quick add</strong><button className="plain mut" onClick={() => nav.open({ k: 'add', meal, date })}>New food</button></div>
+      <div className="chips">{MEALS.map((m) => <button key={m} aria-pressed={m === meal} onClick={() => setMeal(m)}>{m}</button>)}</div>
+      <input aria-label="Search your foods" placeholder="Search your foods" value={query} onChange={(e) => setQuery(e.target.value)} />
+      {!data.foods.length && <div className="note">Foods you add are listed here.</div>}
+      {choices.map((f) => (
+        <div key={f.id} className="between">
+          <span>{f.name}<span className="small mut" style={{ display: 'block' }}>{f.serving} · {f.kcal} kcal</span></span>
+          <button className="round" aria-label={'Add ' + f.name + ' to ' + meal} onClick={() => update((d) => ({ ...d, entries: [...d.entries, { id: uid(), date, meal, qty: 1, food: f, updatedAt: Date.now() }] }))}>+</button>
+        </div>
+      ))}
+    </div>
   );
 }
 

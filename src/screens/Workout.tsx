@@ -38,7 +38,7 @@ export function LiveWorkout() {
 
   return (
     <>
-      <Sheet title={w.name} right={<button className="primary" onClick={finish}>Finish</button>}
+      <Sheet className="live" title={w.name} right={<button className="primary" onClick={finish}>Finish</button>}
         sub={<>
           <div className="mut" style={{ fontSize: 14 }}>{clock((now - w.startedAt) / 1000)} · {doneSets(w).length} sets · {num(volume(w))} kg</div>
           {error && <div className="error" role="alert">{error}</div>}
@@ -57,7 +57,7 @@ export function LiveWorkout() {
         {w.exercises.map((ex, i) => {
           const last = previous.find((e) => e.exerciseId === ex.exerciseId);
           return (
-            <div key={i} className="stack" style={{ marginBottom: 12 }}>
+            <div key={i} className="stack exercise">
               <h2 style={{ fontSize: 16, color: 'var(--acc-text)' }}>{data.exercises.find((e) => e.id === ex.exerciseId)?.name}</h2>
               <div className="sets mut small"><span>Set</span><span>Last time</span><span>kg</span><span>Reps</span><span>✓</span></div>
               {ex.sets.map((s, j) => {

@@ -57,6 +57,8 @@ export function Profile() {
   return (
     <>
       <h1 className="title">Profile</h1>
+      <div className="cols even">
+      <div className="col">
       <div className="card row" style={{ gap: 14 }}>
         <div aria-hidden="true" style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--field)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>{drive.name.charAt(0).toUpperCase()}</div>
         <div><div>{drive.name || 'Guest'}</div><div className="small mut">{drive.on ? 'Synced with your Google Drive' : 'Saved on this phone only'}</div></div>
@@ -69,6 +71,8 @@ export function Profile() {
       <h2 className="section">Appearance</h2>
       <div className="chips">{choice('colour', 'green', 'Green')}{choice('colour', 'amber', 'Amber')}</div>
       <div className="chips">{choice('mode', 'dark', 'Dark')}{choice('mode', 'bright', 'Bright')}</div>
+      </div>
+      <div className="col">
       <h2 className="section">Your data</h2>
       <button className="tile" onClick={() => { download(data); setNotice('Backup file saved to your downloads.'); }}>Export backup</button>
       <button className="tile" onClick={() => file.current!.click()}>Import backup</button>
@@ -89,6 +93,8 @@ export function Profile() {
       )}
       <div role="status" className="note">{drive.text}</div>
       <a className="note" href="./privacy.html" target="_blank" rel="noopener">Privacy</a>
+      </div>
+      </div>
 
       {view === 'weight' && <WeightPopup onClose={close} />}
       {view === 'kcal' && (

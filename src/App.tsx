@@ -113,6 +113,8 @@ export default function App() {
     return {
       tab, calDate, setCalDate, restUntil, setRestUntil, open,
       go: (t) => {
+        // on a laptop the side menu stays reachable over an open sheet
+        if (stack.length) history.go(-stack.length);
         setSide(t === tab ? side : ORDER.indexOf(t) > ORDER.indexOf(tab) ? 'from-right' : 'from-left');
         setArriving(false);
         if (t === 'calories') setCalDate(today());
@@ -151,6 +153,8 @@ export default function App() {
         {/* not mounted until the welcome is gone, so the opening animation is seen */}
         {started && <div key={tab + day} className={'page ' + (tab === 'home' ? 'home ' : '') + side}>{screens[tab]}</div>}
         {!started && <div className="page" />}
+        {/* the bottom bars on a phone, the side menu on a laptop */}
+        <div className="dock">
         {active && !stack.length && <Running workout={active} onOpen={() => nav.open({ k: 'workout' })} />}
         {!stack.length && parked.map((p) => (
           <div key={p.key} className="draft">
@@ -159,6 +163,7 @@ export default function App() {
           </div>
         ))}
         <TabBar tab={tab} go={nav.go} />
+        </div>
         {/* parked pages stay mounted, hidden, so nothing typed is lost */}
         {[...stack, ...parked].map((p) => (
           <div key={p.key} style={{ display: parked.includes(p) ? 'none' : 'contents' }}>

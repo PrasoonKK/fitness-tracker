@@ -56,7 +56,7 @@ function Overview() {
   const average = (pick: (d: ReturnType<typeof dayTotals>) => number) => Math.round(daily.reduce((t, d) => t + pick(d), 0) / (daily.length || 1));
 
   return (
-    <>
+    <div className="overview">
       <Chips list={RANGES.map((r) => r[0])} value={range} pick={(r) => { setRange(r); setPicked(null); }} />
       <div className="card">
         <div className="between"><span className="mut">Training volume</span><span>{num(columns[at] / 1000)} t</span></div>
@@ -91,7 +91,7 @@ function Overview() {
         ))}
         {!records(data.workouts).length && <div className="note">Your heaviest lifts show up here.</div>}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -107,9 +107,11 @@ function ExerciseList() {
       <input aria-label="Search exercises" placeholder="Search exercises" value={query} onChange={(e) => setQuery(e.target.value)} />
       <Chips list={['All', ...MUSCLES]} value={filter} pick={setFilter} />
       <button onClick={() => nav.open({ k: 'exform' })}>+ New exercise</button>
+      <div className="cards three">
       {list.map((e) => (
         <button key={e.id} className="tile" onClick={() => nav.open({ k: 'exercise', id: e.id })}><span>{e.name}</span><span className="mut small">{e.muscle} ›</span></button>
       ))}
+      </div>
       {!list.length && <div className="note">No exercises match.</div>}
     </>
   );
