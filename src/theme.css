@@ -104,7 +104,9 @@ label input { color: var(--ink); }
 .home { overflow: hidden auto; gap: 8px; }
 .plate { position: absolute; right: -150px; top: -90px; pointer-events: none; opacity: .55; }
 :root[data-theme$='bright'] .plate { opacity: .14; }
-.home > header { position: relative; padding: 0 4px 8px; }
+/* the plate is positioned, so anything not positioned would be painted under it */
+.home > :not(.plate) { position: relative; }
+.home > header { padding: 0 4px 8px; }
 .week { display: flex; justify-content: space-between; }
 .week button { width: 44px; padding: 0; border-radius: 50%; font-size: 13px; font-weight: 600; background: var(--card); color: var(--mut); border: 1px solid var(--line); }
 .week button[data-trained] { background: var(--acc); color: var(--acc-ink); border: 0; }
