@@ -192,7 +192,7 @@ label input { color: var(--ink); }
 
 /* laptop and tablet: the same screens, spread out. Below this size the wrappers vanish. */
 .dock, .cols, .col, .cards, .overview { display: contents; }
-.nav .label, .quick, .recent { display: none; }
+.nav .label, .quick { display: none; }
 
 @media (min-width: 900px) and (min-height: 560px) {
   .app { max-width: none; padding-left: 248px; }
@@ -222,13 +222,69 @@ label input { color: var(--ink); }
 
   /* home: the plate tucks into the top right corner, away from everything else */
   .plate { --size: clamp(520px, 52vw, 820px); width: var(--size); height: var(--size); right: calc(var(--size) * -.24); top: calc(var(--size) * -.36); }
-  .home > header, .home > .cta { width: 440px; max-width: 100%; }
-  .home > header { padding-left: 0; }
-  .grid { flex: none; grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: auto auto; gap: 12px; margin-top: 10px; }
-  .grid > :nth-child(1), .grid > :nth-child(2) { grid-column: span 2 !important; grid-row: auto !important; }
-  .grid > .small-tile { min-height: 128px; }
-  .columns { min-height: 100px; }
-  .recent { display: flex; grid-column: span 2; }
+  .page.home { padding: 16px 20px 16px 8px; }
+  .dash { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 14px; }
+  .dmain { display: grid; grid-template-rows: auto minmax(190px,1fr) auto auto; gap: 14px; min-width: 0; }
+  .dash aside { display: grid; grid-template-rows: auto 1fr; gap: 14px; }
+  .dash h1 { font-size: 30px; }
+  .dash header .cta { padding: 0 32px; }
+  .hero { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; padding-left: 6px; }
+  .hero .week { margin-top: 12px; gap: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .dash .card { padding: 18px; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .dhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; text-align: left; }
+  .dhead h2 { flex: 1; font-size: 17px; }
+  .dhead button { padding: 0; min-width: 0; }
+  .badge { width: 38px; height: 38px; border-radius: 19px; background: var(--acc); color: var(--acc-ink); display: grid; place-items: center; }
+  .dash .columns { flex: none; height: 76px; min-height: 0; margin: 0; }
+  .spark { display: block; width: 100%; height: 76px; }
+  .spark path { fill: none; stroke: var(--acc); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .meters { height: 76px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .dash .meter { min-height: 22px; grid-template-columns: 72px minmax(0,1fr) 48px; white-space: nowrap; }
+  .figure { margin-top: 10px; font-size: 28px; font-weight: 300; letter-spacing: -.03em; }
+  .figure .small { letter-spacing: 0; }
+  .dash .line { width: 100%; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--line); border-radius: 0; background: none; text-align: left; font-size: 15px; }
+  .dash .dhead + .line { border-top: 0; }
+  .dial { width: 100%; }
+  .dial-number { font-size: 44px; margin-top: -52px; margin-bottom: 6px; }
+
+  /* a brighter, lit background and clearer boxes, on every laptop screen */
+  .app, .layer { background: radial-gradient(900px 620px at 40% 22%, var(--blob1), transparent 70%), radial-gradient(700px 600px at 100% 0%, var(--blob2), transparent 70%), radial-gradient(800px 600px at 0% 100%, var(--blob3), transparent 70%), var(--base); }
+  :root:not([data-theme$='bright']) { --card: rgba(255,255,255,.1); --line: rgba(235,255,230,.2); --mut: #c3d6c5; }
+  :root:not([data-theme]), :root[data-theme='green-dark'] { --base: #15301f; --blob1: rgba(146,196,120,.6); --blob2: rgba(74,168,140,.55); --blob3: rgba(168,176,92,.42); }
+  :root[data-theme='amber-dark'] { --base: #1a1826; --mut: #d0ccda; --blob1: rgba(214,140,50,.55); --blob2: rgba(110,92,200,.55); --blob3: rgba(180,70,100,.45); }
+  :root:not([data-theme$='bright']) .nav button[aria-current] { background: var(--acc); color: var(--acc-ink); }
+
+  .dhead > span.small, .dhead button { white-space: nowrap; }
+  /* shorter laptop screens: tighten so Home still fits without scrolling */
+  @media (max-height: 800px) {
+    .dmain, .dash aside, .dash, .three, .two { gap: 10px; }
+    .dmain { grid-template-rows: auto minmax(0,1fr) auto auto; }
+    .dash .card { padding: 12px 14px; }
+    .dhead { margin-bottom: 6px; }
+    .badge { width: 30px; height: 30px; }
+    .hero { gap: 2px; }
+    .hero .big { font-size: 60px !important; }
+    .hero .big + .big { font-size: 24px !important; }
+    .hero .week { margin-top: 4px; }
+    .dash .columns, .spark, .meters { height: 56px; }
+    .figure { margin-top: 4px; font-size: 24px; }
+    .dash .meter { min-height: 17px; }
+    .meters { gap: 2px; }
+    .two .line { min-height: 32px; padding: 2px 0; }
+    .two .line:nth-child(n+6) { display: none; }
+    .dial { width: 80%; }
+    .dial-number { font-size: 34px; margin-top: -42px; }
+    .dash aside .line { padding: 3px 0; }
+    .dash aside .line:nth-child(n+7) { display: none; }
+  }
+
+  @media (max-width: 1200px) {
+    .dash { grid-template-columns: minmax(0,1fr); }
+    .dash aside { grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: auto; }
+    .three { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
 
   /* sheets fill the space beside the menu, with their contents kept to a readable width */
   .layer { left: 248px; animation-name: focusIn; animation-duration: 300ms; }

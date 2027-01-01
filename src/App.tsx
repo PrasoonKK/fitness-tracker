@@ -5,6 +5,7 @@ import { NavContext, PageContext, TabBar, drafts, type Nav, type Page, type Tab 
 import type { Data, Workout } from './types';
 import { Welcome } from './screens/Welcome';
 import { Home } from './screens/Home';
+import { Dashboard, useWide } from './screens/Dashboard';
 import { Workouts, RoutineForm } from './screens/Workouts';
 import { LiveWorkout, Finished, PastWorkout } from './screens/Workout';
 import { Calories, AddFood } from './screens/Calories';
@@ -62,6 +63,7 @@ export default function App() {
   const [restUntil, setRestUntil] = useState<number | null>(null);
   const [arriving, setArriving] = useState(true);
   const [started, setStarted] = useState(false);
+  const wide = useWide();
   const active = data.workouts.find((w) => w.finishedAt === null);
   const { colour, mode } = data.settings;
 
@@ -132,7 +134,7 @@ export default function App() {
     };
   }, [tab, side, stack, parked, calDate, restUntil, data]);
 
-  const screens = { home: <Home />, workouts: <Workouts />, calories: <Calories />, analytics: <Analytics />, profile: <Profile /> };
+  const screens = { home: wide ? <Dashboard /> : <Home />, workouts: <Workouts />, calories: <Calories />, analytics: <Analytics />, profile: <Profile /> };
   const sheet = (p: Page) => {
     switch (p.k) {
       case 'workout': return <LiveWorkout />;

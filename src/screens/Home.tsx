@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { today, uid, useData } from '../store';
-import { addDays, dayMonth, dayTotals, finished, grams, macroText, monday, num, recordHistory, shortDate, totalVolume, volume, weeklyVolume } from '../stats';
+import { addDays, dayMonth, dayTotals, finished, grams, macroText, monday, recordHistory, shortDate, totalVolume, weeklyVolume } from '../stats';
 import { Popup, Roll, useNav } from '../ui';
 
 /** Log today's weight; one entry a day. Used on Home and Profile. */
@@ -25,6 +25,10 @@ export function WeightPopup({ onClose }: { onClose: () => void }) {
     </Popup>
   );
 }
+
+export const Plate = () => (
+  <svg className="plate" width="360" height="360" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="178" fill="#2b2933" /><circle cx="180" cy="180" r="170" fill="none" stroke="var(--acc)" strokeWidth="5" /><circle cx="180" cy="180" r="138" fill="#1b1a22" /><circle cx="180" cy="180" r="62" fill="#383541" /><circle cx="180" cy="180" r="34" fill="#a9a5b4" /><circle cx="180" cy="180" r="16" fill="#0b0a0f" /></svg>
+);
 
 export function Home() {
   const [data] = useData();
@@ -62,7 +66,7 @@ export function Home() {
 
   return (
     <>
-      <svg className="plate" width="360" height="360" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="178" fill="#2b2933" /><circle cx="180" cy="180" r="170" fill="none" stroke="var(--acc)" strokeWidth="5" /><circle cx="180" cy="180" r="138" fill="#1b1a22" /><circle cx="180" cy="180" r="62" fill="#383541" /><circle cx="180" cy="180" r="34" fill="#a9a5b4" /><circle cx="180" cy="180" r="16" fill="#0b0a0f" /></svg>
+      <Plate />
       <header>
         <h1 className="mut" style={{ fontSize: 14 }}>{isToday ? 'Today, ' : ''}{shortDate(date)}</h1>
         {done.length === 0 ? (
@@ -129,14 +133,6 @@ export function Home() {
           <span className="small mut">Body weight</span>
           <span><span className="big" style={{ fontSize: 30, display: 'block' }}>{weight?.kg ?? '—'} kg {trend}</span><span className="small mut">Tap to log</span></span>
         </button>
-        <section className="stack recent">
-          {done.slice(-2).reverse().map((w) => (
-            <button key={w.id} className="tile" onClick={() => nav.open({ k: 'past', id: w.id })}>
-              <span>{w.name}<span className="mut small" style={{ display: 'block' }}>{shortDate(w.date)}</span></span>
-              <span className="mut">{num(volume(w))} kg ›</span>
-            </button>
-          ))}
-        </section>
       </div>
       {popup === 'start' && <Popup label="Start workout" from={from} onClose={() => setPopup(null)}>
         <h2>Start workout</h2>
