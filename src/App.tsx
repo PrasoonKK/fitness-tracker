@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { unreadable, today, uid, useData, useSaveFailed, update } from './store';
 import { finished, clock } from './stats';
-import { NavContext, TabBar, type Nav, type Page, type Tab } from './ui';
+import { NavContext, PageContext, TabBar, drafts, type Nav, type Page, type Tab } from './ui';
 import type { Data, Workout } from './types';
 import { Welcome } from './screens/Welcome';
 import { Home } from './screens/Home';
@@ -10,6 +10,12 @@ import { LiveWorkout, Finished, PastWorkout } from './screens/Workout';
 import { Calories, AddFood } from './screens/Calories';
 import { Analytics, ExerciseDetail, ExerciseForm } from './screens/Analytics';
 import { Profile } from './screens/Profile';
+
+type Open = Page & { key: number };
+let keys = 0;
+const keyed = (page: Page): Open => ({ ...page, key: ++keys });
+// the same form, so opening it again brings back what was typed
+const same = (a: Page, b: Page) => JSON.stringify({ ...a, key: 0 }) === JSON.stringify({ ...b, key: 0 });
 
 const ORDER: Tab[] = ['home', 'workouts', 'calories', 'analytics', 'profile'];
 
@@ -48,7 +54,10 @@ export default function App() {
   const failed = useSaveFailed();
   const [tab, setTab] = useState<Tab>('home');
   const [side, setSide] = useState('');
-  const [stack, setStack] = useState<Page[]>([]);
+  const [stack, setStack] = useState<Open[]>([]);
+  const [parked, setParked] = useState<Open[]>([]);
+  const stackRef = useRef(stack);
+  stackRef.current = stack;
   const [calDate, setCalDate] = useState(today());
   const [restUntil, setRestUntil] = useState<number | null>(null);
   const [arriving, setArriving] = useState(true);
@@ -82,7 +91,12 @@ export default function App() {
 
   // The phone's Back button closes the sheet on top instead of leaving the app.
   useEffect(() => {
-    const back = (e: PopStateEvent) => setStack((s) => s.slice(0, (e.state as { depth?: number } | null)?.depth ?? 0));
+    const back = (e: PopStateEvent) => {
+      const depth = (e.state as { depth?: number } | null)?.depth ?? 0;
+      const removed = stackRef.current.slice(depth);
+      setParked((p) => [...p, ...removed.filter((page) => drafts.has(page.key))]);
+      setStack(stackRef.current.slice(0, depth));
+    };
     history.replaceState(null, '');
     addEventListener('popstate', back);
     return () => removeEventListener('popstate', back);
@@ -90,8 +104,10 @@ export default function App() {
 
   const nav = useMemo<Nav>(() => {
     const open = (page: Page) => {
+      const kept = parked.find((p) => same(p, page));
+      if (kept) setParked(parked.filter((p) => p !== kept));
       history.pushState({ depth: stack.length + 1 }, '');
-      setStack([...stack, page]);
+      setStack([...stack, kept ?? keyed(page)]);
     };
     return {
       tab, calDate, setCalDate, restUntil, setRestUntil, open,
@@ -101,7 +117,7 @@ export default function App() {
         if (t === 'calories') setCalDate(today());
         setTab(t);
       },
-      replace: (page) => setStack([...stack.slice(0, -1), page]),
+      replace: (page) => setStack([...stack.slice(0, -1), keyed(page)]),
       close: (count = 1) => { const n = Math.min(count, stack.length); if (n) history.go(-n); },
       start: (routineId) => {
         if (!data.workouts.some((w) => w.finishedAt === null)) {
@@ -111,7 +127,7 @@ export default function App() {
         open({ k: 'workout' });
       },
     };
-  }, [tab, side, stack, calDate, restUntil, data]);
+  }, [tab, side, stack, parked, calDate, restUntil, data]);
 
   const screens = { home: <Home />, workouts: <Workouts />, calories: <Calories />, analytics: <Analytics />, profile: <Profile /> };
   const sheet = (p: Page) => {
@@ -135,8 +151,19 @@ export default function App() {
         {welcomed && <div key={tab + day} className={'page ' + (tab === 'home' ? 'home ' : '') + side}>{screens[tab]}</div>}
         {!welcomed && <div className="page" />}
         {active && !stack.length && <Running workout={active} onOpen={() => nav.open({ k: 'workout' })} />}
+        {!stack.length && parked.map((p) => (
+          <div key={p.key} className="draft">
+            <button className="grow" onClick={() => nav.open(p)}>▲ {drafts.get(p.key)}</button>
+            <button aria-label={'Discard ' + drafts.get(p.key)} onClick={() => { drafts.delete(p.key); setParked(parked.filter((x) => x !== p)); }}>✕</button>
+          </div>
+        ))}
         <TabBar tab={tab} go={nav.go} />
-        {stack.map((p, i) => <div key={i + p.k} style={{ display: 'contents' }}>{sheet(p)}</div>)}
+        {/* parked pages stay mounted, hidden, so nothing typed is lost */}
+        {[...stack, ...parked].map((p) => (
+          <div key={p.key} style={{ display: parked.includes(p) ? 'none' : 'contents' }}>
+            <PageContext.Provider value={{ key: p.key, parked: parked.includes(p) }}>{sheet(p)}</PageContext.Provider>
+          </div>
+        ))}
         <Welcome />
       </div>
     </NavContext.Provider>

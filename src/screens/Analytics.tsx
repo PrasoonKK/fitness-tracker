@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { today, uid, useData } from '../store';
 import { addDays, dayMonth, dayTotals, finished, grams, monday, num, records, volume, weeklyVolume } from '../stats';
 import { MUSCLES, type Muscle } from '../types';
-import { Icon, LineChart, Sheet, useNav } from '../ui';
+import { Icon, LineChart, Sheet, useDraft, useNav } from '../ui';
 
 const RANGES = [['1 month', 28, '4 weeks ago'], ['3 months', 91, '3 months ago'], ['1 year', 365, '1 year ago']] as const;
 
@@ -159,6 +159,8 @@ export function ExerciseForm({ id }: { id?: string }) {
   const [muscle, setMuscle] = useState<Muscle | ''>(old?.muscle ?? '');
   const [error, setError] = useState('');
   const [confirming, setConfirming] = useState(false);
+  const dirty = name !== (old?.name ?? '') || muscle !== (old?.muscle ?? '');
+  const forget = useDraft(dirty ? (old ? 'Edit exercise' : 'New exercise') + (name.trim() ? ' · ' + name.trim() : '') : null);
   const save = () => {
     const clean = name.trim();
     if (!clean) return setError('Give the exercise a name.');
@@ -166,6 +168,7 @@ export function ExerciseForm({ id }: { id?: string }) {
     if (!muscle) return setError('Choose a muscle.');
     const next = { id: old?.id ?? uid(), name: clean, muscle, updatedAt: Date.now() };
     update((d) => ({ ...d, exercises: old ? d.exercises.map((e) => (e.id === id ? next : e)) : [next, ...d.exercises] }));
+    forget();
     nav.close();
   };
   return (
@@ -181,6 +184,7 @@ export function ExerciseForm({ id }: { id?: string }) {
           <div>Delete this exercise? Past workouts keep it.</div>
           <button className="danger-fill" onClick={() => {
             update((d) => ({ ...d, exercises: d.exercises.map((e) => (e.id === id ? { ...e, deleted: true, updatedAt: Date.now() } : e)) }));
+            forget();
             nav.close(2); // this form and the exercise page behind it
           }}>Yes, delete it</button>
           <button onClick={() => setConfirming(false)}>Cancel</button>

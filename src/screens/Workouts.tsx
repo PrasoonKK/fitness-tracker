@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { uid, useData } from '../store';
 import { finished, num, shortDate, volume } from '../stats';
 import type { Routine } from '../types';
-import { Icon, Sheet, SwipeRow, useNav, useUndo } from '../ui';
+import { Icon, Sheet, SwipeRow, useDraft, useNav, useUndo } from '../ui';
 import { ExercisePicker } from './Picker';
 
 export function Workouts() {
@@ -52,6 +52,8 @@ export function RoutineForm({ id }: { id?: string }) {
   const [confirming, setConfirming] = useState(false);
   const [undoBar, undo] = useUndo();
   const change = (next: typeof rows) => { setRows(next); setError(''); };
+  const [start] = useState(() => JSON.stringify([name, rows]));
+  const forget = useDraft(JSON.stringify([name, rows]) === start ? null : (old ? 'Edit routine' : 'New routine') + (name.trim() ? ' · ' + name.trim() : ''));
 
   const save = () => {
     const clean = name.trim();
@@ -61,6 +63,7 @@ export function RoutineForm({ id }: { id?: string }) {
     if (problem) return setError(problem);
     const routine: Routine = { id: old?.id ?? uid(), name: clean, exercises: rows, updatedAt: Date.now() };
     update((d) => ({ ...d, routines: old ? d.routines.map((r) => (r.id === id ? routine : r)) : [...d.routines, routine] }));
+    forget();
     nav.close();
   };
 
@@ -72,7 +75,7 @@ export function RoutineForm({ id }: { id?: string }) {
           {confirming ? (
             <>
               <span>Delete this routine? Past workouts stay.</span>
-              <button className="danger-fill" onClick={() => { update((d) => ({ ...d, routines: d.routines.filter((r) => r.id !== id) })); nav.close(); }}>Delete routine</button>
+              <button className="danger-fill" onClick={() => { update((d) => ({ ...d, routines: d.routines.filter((r) => r.id !== id) })); forget(); nav.close(); }}>Delete routine</button>
               <button onClick={() => setConfirming(false)}>Cancel</button>
             </>
           ) : <button className="primary cta" onClick={save}>Save routine</button>}

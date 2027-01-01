@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { today, uid, useData } from '../store';
 import { addDays, dayTotals, grams, macroText, num, shortDate } from '../stats';
 import { MEALS, type Entry, type Food, type Meal } from '../types';
-import { Icon, Popup, Sheet, SwipeRow, useNav, useUndo } from '../ui';
+import { Icon, Popup, Sheet, SwipeRow, useDraft, useNav, useUndo } from '../ui';
 
 const MACROS = [['Protein', 'p'], ['Carbs', 'c'], ['Fat', 'f']] as const;
 
@@ -94,6 +94,9 @@ export function AddFood({ meal, date }: { meal: Meal; date: string }) {
   const [confirming, setConfirming] = useState(false);
   const food = data.foods.find((f) => f.id === editing);
   const choices = data.foods.filter((f) => f.name.toLowerCase().includes(query.toLowerCase()));
+  const formOf = (f?: Food): Form => (f ? { name: f.name, serving: f.serving, kcal: String(f.kcal), protein: String(f.protein ?? ''), carbs: String(f.carbs ?? ''), fat: String(f.fat ?? '') } : BLANK);
+  const dirty = editing !== null && JSON.stringify(form) !== JSON.stringify(formOf(food));
+  const forget = useDraft(dirty ? (food ? 'Edit food' : 'New food') + (form.name.trim() ? ' · ' + form.name.trim() : '') : null);
 
   const log = (foods: Food[]) => {
     const now = Date.now();
@@ -101,7 +104,7 @@ export function AddFood({ meal, date }: { meal: Meal; date: string }) {
   };
   const openForm = (f?: Food) => {
     setEditing(f?.id ?? 'new'); setError(''); setConfirming(false);
-    setForm(f ? { name: f.name, serving: f.serving, kcal: String(f.kcal), protein: String(f.protein ?? ''), carbs: String(f.carbs ?? ''), fat: String(f.fat ?? '') } : BLANK);
+    setForm(formOf(f));
   };
   const save = () => {
     const n = (v: string) => (v.trim() === '' ? null : Number(v.replace(',', '.')));
@@ -118,13 +121,14 @@ export function AddFood({ meal, date }: { meal: Meal; date: string }) {
     } else {
       update((d) => ({ ...d, foods: [next, ...d.foods] }));
       log([next]);
+      forget();
       nav.close();
     }
   };
 
   if (editing)
     return (
-      <Sheet key="form" title={food ? 'Edit food' : 'New food'} onClose={() => setEditing(null)}
+      <Sheet key="form" title={food ? 'Edit food' : 'New food'} onClose={dirty ? undefined : () => setEditing(null)}
         foot={<div className="foot"><div className="error" role="status">{error}</div><button className="primary cta" onClick={save}>{food ? 'Save food' : 'Save and add'}</button></div>}>
         {FIELDS.map(([key, label, placeholder]) => (
           <label key={key}>{label}

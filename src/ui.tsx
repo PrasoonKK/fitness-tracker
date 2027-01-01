@@ -18,6 +18,24 @@ export type Nav = {
 export const NavContext = createContext<Nav>(null!);
 export const useNav = () => useContext(NavContext);
 
+/** The page a component sits on; `parked` means it is shrunk to a bar and hidden. */
+export const PageContext = createContext({ key: 0, parked: false });
+/** Bar titles of the pages that hold unsaved typing, by page key. */
+export const drafts = new Map<number, string>();
+
+/**
+ * Give a title while there is unsaved typing, so closing shrinks the page to a bar instead of losing it.
+ * Call the returned function just before closing on purpose (saved or deleted).
+ */
+export function useDraft(title: string | null) {
+  const { key } = useContext(PageContext);
+  const finished = useRef(false);
+  if (!title) finished.current = false;
+  if (title && !finished.current) drafts.set(key, title);
+  else drafts.delete(key);
+  return () => { finished.current = true; drafts.delete(key); };
+}
+
 const PATHS: Record<string, ReactNode> = {
   home: <path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" />,
   workouts: <path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12" />,
@@ -57,8 +75,11 @@ export function Sheet({ title, right, sub, children, foot, after, onClose }: {
   title: string; right?: ReactNode; sub?: ReactNode; children: ReactNode; foot?: ReactNode; after?: ReactNode; onClose?: () => void;
 }) {
   const nav = useNav();
+  const page = useContext(PageContext);
   const [closing, setClosing] = useState(false);
-  const close = () => { setClosing(true); setTimeout(onClose ?? (() => nav.close()), 270); };
+  useEffect(() => { if (page.parked) setClosing(false); }, [page.parked]);
+  // a page with unsaved typing closes everything above the tabs, so its bar can be seen
+  const close = () => { setClosing(true); setTimeout(onClose ?? (() => nav.close(drafts.has(page.key) ? 99 : 1)), 270); };
   return (
     <div className={'layer' + (closing ? ' closing' : '')} role="dialog" aria-label={title}>
       <div className="head">

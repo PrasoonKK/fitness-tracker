@@ -139,6 +139,10 @@ label input { color: var(--ink); }
 .running { flex: none; margin: 0 24px; display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-radius: 26px; animation: rise 300ms var(--drawer) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
+.draft { flex: none; display: flex; gap: 6px; margin: 0 24px; padding-top: 6px; animation: rise 300ms var(--drawer) both; }
+.draft button { min-height: 48px; background: var(--pill); color: #f7f5fa; border-radius: 24px; }
+.draft .grow { text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
 /* charts */
 .chart { width: 100%; display: block; overflow: visible; }
 .chart .gridline { stroke: var(--line); stroke-width: 1; fill: none; }
