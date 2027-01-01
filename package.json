@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build"
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.2",
