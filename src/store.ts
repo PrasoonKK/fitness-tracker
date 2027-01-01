@@ -1,0 +1,60 @@
+import { useSyncExternalStore } from 'react';
+import type { Data, Exercise, Muscle } from './types';
+import { parseBackup } from './backup';
+
+const KEY = 'fitness.v1';
+
+export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+/** The local calendar date, YYYY-MM-DD. */
+export const today = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+const STARTERS: [string, Muscle][] = [
+  ['Bench Press (Barbell)', 'Chest'], ['Incline Press (Dumbbell)', 'Chest'], ['Chest Fly (Machine)', 'Chest'],
+  ['Squat (Barbell)', 'Legs'], ['Deadlift (Barbell)', 'Back'], ['Pull Up (Weighted)', 'Back'], ['Lat Pulldown', 'Back'],
+  ['Shoulder Press (Dumbbell)', 'Shoulders'], ['Lateral Raise (Machine)', 'Shoulders'], ['Bicep Curl (Barbell)', 'Arms'],
+  ['Hammer Curl (Dumbbell)', 'Arms'], ['Triceps Pushdown', 'Arms'], ['Triceps Extension (Cable)', 'Arms'],
+];
+// Fixed ids, so backups from two phones agree on the starter exercises.
+const starters = (): Exercise[] => STARTERS.map(([name, muscle], i) => ({ id: 'ex' + i, name, muscle, updatedAt: 0 }));
+
+export const empty = (): Data => ({
+  foods: [], entries: [], exercises: starters(), routines: [], workouts: [], weights: [],
+  settings: { kcal: 2200, split: { c: 50, p: 25, f: 25 }, rest: 90, colour: 'green', mode: 'dark', welcomed: false },
+});
+
+/** True when saved data could not be read. The unreadable text is kept under a second key. */
+export let unreadable = false;
+
+export function load(): Data {
+  let text: string | null = null;
+  try {
+    text = localStorage.getItem(KEY);
+    return text ? parseBackup(text) : empty();
+  } catch {
+    if (text) {
+      unreadable = true;
+      try { localStorage.setItem(KEY + '.bad', text); } catch { /* storage full: nothing more to do */ }
+    }
+    return empty();
+  }
+}
+
+export function save(data: Data): void {
+  localStorage.setItem(KEY, JSON.stringify(data));
+}
+
+let data: Data | undefined;
+let failed = false;
+const listeners = new Set<() => void>();
+const subscribe = (f: () => void) => (listeners.add(f), () => void listeners.delete(f));
+const get = () => (data ??= load());
+
+export function update(change: (d: Data) => Data): void {
+  data = change(get());
+  try { save(data); failed = false; } catch { failed = true; }
+  listeners.forEach((f) => f());
+}
+
+export const useData = () => [useSyncExternalStore(subscribe, get), update] as const;
+export const useSaveFailed = () => useSyncExternalStore(subscribe, () => failed);
