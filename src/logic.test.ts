@@ -46,7 +46,7 @@ test('only ticked sets count', () => {
 test('a record is the heaviest ticked weight of a finished workout', () => {
   const list = [workout('2026-12-20', [[60, 5, true]]), workout('2026-12-27', [[55, 8, true], [80, 1, false]]), workout('2027-01-01', [[100, 1, true]], null)];
   expect(records(list)).toMatchObject([{ kg: 60, date: '2026-12-20' }]);
-  expect(weeklyVolume(list, 2, '2027-01-01')).toEqual([300, 440]);
+  expect(weeklyVolume(list, 3, '2027-01-01')).toEqual([300, 440, 0]);
 });
 
 test('a food without a macro marks the total partial', () => {
