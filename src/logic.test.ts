@@ -1,3 +1,4 @@
+import { readReturn } from './drive';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { empty, load, save, today, unreadable, withLibrary } from './store';
 import { exportJson, parseBackup } from './backup';
@@ -80,4 +81,12 @@ test('backup round trip; foreign or broken files are refused', () => {
   expect(parseBackup(exportJson(data))).toEqual(data);
   for (const bad of ['{}', 'not json', 'null', exportJson({ ...data, settings: { ...data.settings, kcal: -1 } })])
     expect(() => parseBackup(bad)).toThrow();
+});
+
+test('a Google sign-in reply is only accepted for our own request', () => {
+  expect(readReturn('', 'a')).toBeNull();
+  expect(readReturn('#access_token=t&state=a', 'a')).toEqual({ token: 't' });
+  expect(readReturn('#access_token=t&state=b', 'a')).toHaveProperty('problem');
+  expect(readReturn('#access_token=t&state=a', null)).toHaveProperty('problem');
+  expect(readReturn('#error=access_denied&state=a', 'a')).toEqual({ problem: 'Google said: access_denied' });
 });

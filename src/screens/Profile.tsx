@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { signIn, signInResult } from '../drive';
 import { empty, today, useData, withLibrary } from '../store';
 import { exportJson, parseBackup } from '../backup';
 import { clock, grams, num, shiftSplit } from '../stats';
@@ -20,6 +21,8 @@ export function Profile() {
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [drive, setDrive] = useState(signInResult ? 'Checking Google Drive…' : '');
+  useEffect(() => { signInResult?.then(setDrive); }, []);
   const [incoming, setIncoming] = useState<Data | null>(null);
   const base = useRef<{ key: MacroKey; split: Settings['split'] } | null>(null);
   const file = useRef<HTMLInputElement>(null);
@@ -73,6 +76,9 @@ export function Profile() {
       <input ref={file} type="file" accept="application/json,.json" aria-label="Backup file" hidden onChange={(e) => read(e.target.files?.[0])} />
       <button className="tile danger" onClick={() => show('delete')}>Delete all data</button>
       <div role="status" className="note">{notice}</div>
+      <h2 className="section">Google sync (testing)</h2>
+      <button className="tile" onClick={signIn}>Test Google sign-in</button>
+      <div role="status" className="note">{drive}</div>
 
       {view === 'weight' && <WeightPopup onClose={close} />}
       {view === 'kcal' && (
