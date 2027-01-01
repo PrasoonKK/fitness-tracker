@@ -25,6 +25,13 @@
   color-scheme: light;
 }
 
+/* the lit background and clearer boxes of the dark themes */
+:root:not([data-theme$='bright']) { --card: rgba(255,255,255,.1); --line: rgba(235,255,230,.2); --mut: #c3d6c5; }
+:root:not([data-theme]), :root[data-theme='green-dark'] { --base: #15301f; --blob1: rgba(146,196,120,.6); --blob2: rgba(74,168,140,.55); --blob3: rgba(168,176,92,.42); }
+:root[data-theme='amber-dark'] { --base: #1a1826; --mut: #d0ccda; --blob1: rgba(214,140,50,.55); --blob2: rgba(110,92,200,.55); --blob3: rgba(180,70,100,.45); }
+:root:not([data-theme$='bright']) .spot { background: var(--acc); }
+:root:not([data-theme$='bright']) .nav button[aria-current] { color: var(--acc-ink); }
+
 * { box-sizing: border-box; scrollbar-width: none; }
 html, body, #root { height: 100%; margin: 0; }
 body { background: var(--base); color: var(--ink); font-family: 'Geist Variable', system-ui, sans-serif; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
@@ -107,7 +114,7 @@ label input { color: var(--ink); }
 
 /* home */
 .home { overflow: hidden auto; gap: 8px; }
-.plate { position: absolute; right: -150px; top: -90px; pointer-events: none; opacity: .55; }
+.plate { position: absolute; right: -150px; top: -90px; pointer-events: none; opacity: .55; filter: blur(3px); }
 :root[data-theme$='bright'] .plate { opacity: .14; }
 /* the plate is positioned, so anything not positioned would be painted under it */
 .home > :not(.plate) { position: relative; }
@@ -221,7 +228,7 @@ label input { color: var(--ink); }
   .overview > .chips { grid-column: 1 / -1; }
 
   /* home: the plate tucks into the top right corner, away from everything else */
-  .plate { --size: clamp(520px, 52vw, 820px); width: var(--size); height: var(--size); right: calc(var(--size) * -.24); top: calc(var(--size) * -.36); }
+  .plate { --size: clamp(520px, 52vw, 820px); width: var(--size); height: var(--size); filter: blur(10px); right: calc(var(--size) * -.24); top: calc(var(--size) * -.36); }
   .page.home { padding: 16px 20px 16px 8px; }
   .dash { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 14px; }
   .dmain { display: grid; grid-template-rows: auto minmax(190px,1fr) auto auto; gap: 14px; min-width: 0; }
@@ -232,7 +239,8 @@ label input { color: var(--ink); }
   .hero .week { margin-top: 12px; gap: 6px; }
   .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-  .dash .card { padding: 18px; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  /* frosted: the background colour laid over the blur keeps text readable where the plate is behind */
+  .dash .card { padding: 18px; background: linear-gradient(var(--card), var(--card)), color-mix(in srgb, var(--base) 55%, transparent); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); }
   .dhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; text-align: left; }
   .dhead h2 { flex: 1; font-size: 17px; }
   .dhead button { padding: 0; min-width: 0; }
@@ -251,10 +259,7 @@ label input { color: var(--ink); }
 
   /* a brighter, lit background and clearer boxes, on every laptop screen */
   .app, .layer { background: radial-gradient(900px 620px at 40% 22%, var(--blob1), transparent 70%), radial-gradient(700px 600px at 100% 0%, var(--blob2), transparent 70%), radial-gradient(800px 600px at 0% 100%, var(--blob3), transparent 70%), var(--base); }
-  :root:not([data-theme$='bright']) { --card: rgba(255,255,255,.1); --line: rgba(235,255,230,.2); --mut: #c3d6c5; }
-  :root:not([data-theme]), :root[data-theme='green-dark'] { --base: #15301f; --blob1: rgba(146,196,120,.6); --blob2: rgba(74,168,140,.55); --blob3: rgba(168,176,92,.42); }
-  :root[data-theme='amber-dark'] { --base: #1a1826; --mut: #d0ccda; --blob1: rgba(214,140,50,.55); --blob2: rgba(110,92,200,.55); --blob3: rgba(180,70,100,.45); }
-  :root:not([data-theme$='bright']) .nav button[aria-current] { background: var(--acc); color: var(--acc-ink); }
+  :root:not([data-theme$='bright']) .nav button[aria-current] { background: var(--acc); }
 
   .dhead > span.small, .dhead button { white-space: nowrap; }
   /* shorter laptop screens: tighten so Home still fits without scrolling */
